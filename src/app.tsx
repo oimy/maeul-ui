@@ -15,6 +15,7 @@ function App() {
                             element={<Index title={route.title}>{route.page}</Index>}
                         />
                     ))}
+                    <Route key="/hello" path="/hello" element={<div>hello maeul!</div>} />
                 </Routes>
             </BrowserRouter>
             <ToastProvider>{null}</ToastProvider>

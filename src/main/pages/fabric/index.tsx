@@ -35,6 +35,7 @@ export default function FabricPage() {
                         </button>
                     ))}
                 </div>
+                <span className="text-xs text-gray-600 ml-3">(단계를 자유롭게 바꿔보세요)</span>
             </nav>
 
             <AnimatePresence mode="wait" initial={false}>
