@@ -10,6 +10,11 @@ export interface RouteMilestone {
 export const ROUTE_MILESTONES: RouteMilestone[] = [
     {
         title: '마을 패브릭',
+        path: '/',
+        page: <FabricPage />,
+    },
+    {
+        title: '마을 패브릭',
         path: '/fabric',
         page: <FabricPage />,
     },

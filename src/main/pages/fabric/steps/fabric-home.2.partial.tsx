@@ -1,3 +1,7 @@
+import beesmurfSilkFabricImage from '@assets/backgrounds/beesmurf-silk-4916174.jpg';
+import elenaPhotooFabricImage from '@assets/backgrounds/elena_photoo-fabric-5982467.jpg';
+import enginAkyurtSweaterFabricImage from '@assets/backgrounds/engin_akyurt-sweater-6788998_1920.jpg';
+import ha11okFabricImage from '@assets/backgrounds/ha11ok-fabric-1251742_1920.jpg';
 import hudsonCraftedEggsImage from '@assets/backgrounds/hudsoncrafted-eggs-7100211.jpg';
 import jillwellingtonClotheslineImage from '@assets/backgrounds/jillwellington-clothesline-804812.jpg';
 import clsx from 'clsx';
@@ -17,7 +21,7 @@ const PRODUCTS = [
         price: '24,000원',
         unit: '1m',
         tag: 'BEST',
-        image: '/src/assets/backgrounds/elena_photoo-fabric-5982467.jpg',
+        image: elenaPhotooFabricImage,
     },
     {
         id: 2,
@@ -26,7 +30,7 @@ const PRODUCTS = [
         price: '18,500원',
         unit: '1m',
         tag: 'NEW',
-        image: '/src/assets/backgrounds/ha11ok-fabric-1251742_1920.jpg',
+        image: ha11okFabricImage,
     },
     {
         id: 3,
@@ -35,7 +39,7 @@ const PRODUCTS = [
         price: '32,000원',
         unit: '1m',
         tag: 'PREMIUM',
-        image: '/src/assets/backgrounds/engin_akyurt-sweater-6788998_1920.jpg',
+        image: enginAkyurtSweaterFabricImage,
     },
     {
         id: 4,
@@ -44,7 +48,7 @@ const PRODUCTS = [
         price: '38,000원',
         unit: '1m',
         tag: 'LIMITED',
-        image: '/src/assets/backgrounds/beesmurf-silk-4916174.jpg',
+        image: beesmurfSilkFabricImage,
     },
 ] as const;
 
