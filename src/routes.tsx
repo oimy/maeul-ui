@@ -1,4 +1,5 @@
 import FabricPage from '@pages/fabric';
+import HomePage from '@pages/home';
 import ResumePage from '@pages/resume';
 import type { ReactNode } from 'react';
 
@@ -10,9 +11,9 @@ export interface RouteMilestone {
 
 export const ROUTE_MILESTONES: RouteMilestone[] = [
     {
-        title: '마을 패브릭',
+        title: '마을 포트폴리오',
         path: '/',
-        page: <FabricPage />,
+        page: <HomePage />,
     },
     {
         title: '마을 패브릭',
