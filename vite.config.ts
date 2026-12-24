@@ -4,9 +4,10 @@ import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import svgr from 'vite-plugin-svgr';
+import containerClasses from './scripts/container-classes.plugin.ts';
 
 export default defineConfig({
-    plugins: [react(), svgr(), tailwindcss(), basicSsl()],
+    plugins: [react(), svgr(), containerClasses(), tailwindcss(), basicSsl()],
     server: {
         host: '0.0.0.0',
         port: 3421,
