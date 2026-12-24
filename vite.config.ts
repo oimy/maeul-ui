@@ -4,12 +4,14 @@ import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import svgr from 'vite-plugin-svgr';
+import containerClasses from './scripts/container-classes.plugin.ts';
+import slowVideo from './scripts/slow-video.plugin.ts';
 
 export default defineConfig({
-    plugins: [react(), svgr(), tailwindcss(), basicSsl()],
+    plugins: [react(), svgr(), containerClasses(), tailwindcss(), basicSsl(), slowVideo()],
     server: {
         host: '0.0.0.0',
-        port: 3421,
+        port: 3422,
         allowedHosts: ['flower-local.soia.asia'],
         proxy: {},
     },
