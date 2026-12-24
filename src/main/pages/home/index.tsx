@@ -2,6 +2,7 @@ import fabricPreviewImage from '@assets/previews/fabric.jpg';
 import resumePreviewImage from '@assets/previews/resume.jpg';
 import { lg, md } from '@css/container';
 import clsx from 'clsx';
+import OilPaintBackground from './oil-paint-background';
 import SampleCard, { type Sample } from './sample-card.component';
 
 const SAMPLES: Sample[] = [
@@ -25,7 +26,8 @@ const SAMPLES: Sample[] = [
 
 export default function HomePage() {
     return (
-        <div className="w-full min-h-full text-[#263042] bg-linear-to-b from-white to-[#edf3fa] overflow-x-clip">
+        <div className="relative isolate w-full min-h-full text-[#263042] bg-linear-to-b from-white to-[#edf3fa] text-shadow-[0_0_10px_rgb(255_255_255/85%)] overflow-x-clip">
+            <OilPaintBackground />
             <div className={clsx('w-full mx-auto px-5 pt-14 pb-20', md('px-8 pt-16 pb-28'))}>
                 <header className={clsx('grid items-center gap-10')}>
                     <div>
