@@ -1,3 +1,4 @@
+import ArtPage from '@pages/art';
 import FabricPage from '@pages/fabric';
 import HomePage from '@pages/home';
 import ResumePage from '@pages/resume';
@@ -24,5 +25,10 @@ export const ROUTE_MILESTONES: RouteMilestone[] = [
         title: '장난감 발명가 홍길동',
         path: '/resume',
         page: <ResumePage />,
+    },
+    {
+        title: '첫획',
+        path: '/art',
+        page: <ArtPage />,
     },
 ];
