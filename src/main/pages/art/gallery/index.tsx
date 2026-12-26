@@ -45,8 +45,9 @@ export default function GalleryPartial() {
                 <div
                     key={scene.name}
                     data-scene
+                    data-scene-clickable
                     className={clsx(
-                        'relative w-full min-h-svh px-5 pt-22 pb-2 flex flex-col justify-evenly gap-4',
+                        'relative w-full min-h-svh px-5 pt-22 pb-2 flex flex-col justify-evenly gap-4 cursor-pointer',
                         md('px-14 pt-22 pb-0 gap-3'),
                         lg('min-h-[max(100svh,36rem)] px-[4%] pt-11 pb-0 flex-row items-start justify-between'),
                     )}

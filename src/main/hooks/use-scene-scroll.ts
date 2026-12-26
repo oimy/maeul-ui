@@ -5,6 +5,8 @@ import { useRef, useState } from 'react';
 gsap.registerPlugin(useGSAP);
 
 const SCENE_SELECTOR = '[data-scene]';
+const CLICKABLE_SCENE_SELECTOR = '[data-scene-clickable]';
+const INTERACTIVE_SELECTOR = 'button, a';
 const SCENE_TRANSITION_SECONDS = 1;
 const SWIPE_DISTANCE_PX = 36;
 const WHEEL_GESTURE_GAP_MS = 140;
@@ -44,7 +46,7 @@ const getKeyDirection = (event: KeyboardEvent): ScrollDirection | null => {
     return null;
 };
 
-/** 휠, 스와이프, 키보드 입력 한 번에 `data-scene` 장면을 하나씩 넘깁니다. */
+/** 휠, 스와이프, 키보드 입력 한 번에 `data-scene` 장면을 하나씩 넘깁니다. `data-scene-clickable` 장면은 배경을 눌러도 다음으로 넘어갑니다. */
 export default function useSceneScroll() {
     const pageRef = useRef<HTMLDivElement>(null);
     const [activeScene, setActiveScene] = useState(0);
@@ -99,6 +101,15 @@ export default function useSceneScroll() {
                 moveByStep(swipeDistance > 0 ? 1 : -1);
             };
 
+            const handleClick = (event: MouseEvent) => {
+                if (!(event.target instanceof Element)) return;
+                if (!event.target.closest(CLICKABLE_SCENE_SELECTOR)) return;
+                if (event.target.closest(INTERACTIVE_SELECTOR)) return;
+                // 글자를 끌어서 선택한 뒤에 생기는 클릭으로는 넘기지 않습니다.
+                if (window.getSelection()?.isCollapsed === false) return;
+                moveByStep(1);
+            };
+
             const handleKeyDown = (event: KeyboardEvent) => {
                 if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
                 if (event.target instanceof Element) {
@@ -142,6 +153,7 @@ export default function useSceneScroll() {
             scroller.addEventListener('wheel', handleWheel, { passive: false });
             scroller.addEventListener('touchstart', handleTouchStart, { passive: true });
             scroller.addEventListener('touchmove', handleTouchMove, { passive: false });
+            scroller.addEventListener('click', handleClick);
             scroller.addEventListener('scroll', handleScroll, { passive: true });
             window.addEventListener('keydown', handleKeyDown);
 
@@ -150,6 +162,7 @@ export default function useSceneScroll() {
                 scroller.removeEventListener('wheel', handleWheel);
                 scroller.removeEventListener('touchstart', handleTouchStart);
                 scroller.removeEventListener('touchmove', handleTouchMove);
+                scroller.removeEventListener('click', handleClick);
                 scroller.removeEventListener('scroll', handleScroll);
                 window.removeEventListener('keydown', handleKeyDown);
                 gsap.killTweensOf(scroller);

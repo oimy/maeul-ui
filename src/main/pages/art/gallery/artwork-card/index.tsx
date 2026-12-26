@@ -62,10 +62,13 @@ export default function ArtworkCard({ artwork }: { artwork: Artwork }) {
                 </motion.div>
                 <button
                     className={clsx(
-                        'absolute inset-x-0 top-0 cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-art-ink',
-                        // 뒷면 아래쪽의 작품 설명 버튼을 가리지 않게 합니다.
-                        isFlipped ? 'bottom-12' : 'bottom-0',
+                        'absolute top-0 cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-art-ink',
+                        // 앞면에서는 그림만 덮고, 뒷면에서는 아래쪽의 작품 설명 버튼을 가리지 않게 합니다.
+                        isFlipped
+                            ? 'inset-x-0 bottom-12'
+                            : 'h-full max-w-full group-odd/artwork:left-0 group-even/artwork:right-0',
                     )}
+                    style={isFlipped ? undefined : { aspectRatio }}
                     type="button"
                     aria-label={`${artwork.title} 뒷면의 기부 이야기 보기`}
                     aria-pressed={isFlipped}
