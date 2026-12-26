@@ -1,6 +1,7 @@
 import ArtPage from '@pages/art';
 import FabricPage from '@pages/fabric';
 import HomePage from '@pages/home';
+import MallPage from '@pages/mall';
 import ResumePage from '@pages/resume';
 import type { ReactNode } from 'react';
 
@@ -30,5 +31,10 @@ export const ROUTE_MILESTONES: RouteMilestone[] = [
         title: '첫획',
         path: '/art',
         page: <ArtPage />,
+    },
+    {
+        title: '첫획 작품 구경하기',
+        path: '/mall',
+        page: <MallPage />,
     },
 ];
