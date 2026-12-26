@@ -3,6 +3,7 @@ import FabricPage from '@pages/fabric';
 import HomePage from '@pages/home';
 import MallPage from '@pages/mall';
 import ResumePage from '@pages/resume';
+import WriterPage from '@pages/writer';
 import type { ReactNode } from 'react';
 
 export interface RouteMilestone {
@@ -36,5 +37,10 @@ export const ROUTE_MILESTONES: RouteMilestone[] = [
         title: '첫획 작품 구경하기',
         path: '/mall',
         page: <MallPage />,
+    },
+    {
+        title: '첫획 작품 등록하기',
+        path: '/writer',
+        page: <WriterPage />,
     },
 ];
