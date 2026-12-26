@@ -5,36 +5,43 @@ import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import ArtworkDetail from './artwork-detail.component';
 import { getArtworkButtonId } from './artwork-ids';
-import { searchArtworks, sortArtworks, type SortId } from './artwork-search';
+import {
+    EMPTY_CONDITIONS,
+    searchArtworks,
+    type SearchConditions,
+    sortArtworks,
+    type SortId,
+} from './artwork-search';
 import ArtworkWall from './artwork-wall.component';
 import { type Artwork, ARTWORKS } from './artworks';
 import CartPanel from './cart-panel.component';
-import FieldTabList from './field-tab-list.component';
-import { FIELD_TABS, type FieldId } from './field-tabs';
+import { DEFAULT_WALL_CLASS_NAME, FIELD_OPTIONS } from './field-options';
 import MallHeader from './mall-header.component';
 import { scrollToElement } from './scroll-to-element';
 import useCart from './use-cart';
 import WallToolbar from './wall-toolbar.component';
-
-const PANEL_ID = 'mall-artworks';
 
 export default function MallPage() {
     // 분야와 열린 작품을 주소에 두어, 링크로 공유하거나 뒤로 가기로 닫을 수 있습니다.
     const [searchParams, setSearchParams] = useSearchParams();
     const pageRef = useRef<HTMLDivElement>(null);
     const [keyword, setKeyword] = useState('');
+    const [pickedKeywords, setPickedKeywords] = useState<string[]>([]);
     const [sortId, setSortId] = useState<SortId>('new');
     const [isCartOpen, setIsCartOpen] = useState(false);
     const { cartLines, addArtwork, changeQuantity, removeArtwork } = useCart();
     const shouldReduceMotion = useReducedMotion();
 
-    const selectedTab = FIELD_TABS.find(({ id }) => id === searchParams.get('field')) ?? FIELD_TABS[0];
-    const isAllSelected = selectedTab.id === 'all';
-    const matchedArtworks = searchArtworks(ARTWORKS, keyword);
-    const fieldArtworks = isAllSelected
-        ? matchedArtworks
-        : matchedArtworks.filter(({ field }) => field.name === selectedTab.name);
+    const selectedFields = FIELD_OPTIONS.filter(({ id }) => searchParams.getAll('field').includes(id));
+    const conditions: SearchConditions = { keyword, pickedKeywords, fieldIds: selectedFields.map(({ id }) => id) };
+    const wallClassName = selectedFields.length === 1 ? selectedFields[0].wallClassName : DEFAULT_WALL_CLASS_NAME;
+    const matchedArtworks = searchArtworks(ARTWORKS, conditions);
+    const fieldArtworks =
+        selectedFields.length === 0
+            ? matchedArtworks
+            : matchedArtworks.filter(({ field }) => selectedFields.some(({ name }) => name === field.name));
     const visibleArtworks = sortArtworks(fieldArtworks, sortId);
+    const hasMatchInOtherFields = fieldArtworks.length === 0 && matchedArtworks.length > 0;
     const openedArtwork = visibleArtworks.find(({ id }) => id === searchParams.get('artwork'));
     const cartCount = cartLines.reduce((totalCount, { quantity }) => totalCount + quantity, 0);
 
@@ -43,8 +50,11 @@ export default function MallPage() {
     // 헤더가 고정되어 있어, 아래쪽을 보다가 목록을 바꾸면 첫 작품부터 다시 보여줍니다.
     const scrollToFirstArtwork = () => pageRef.current?.scrollIntoView({ block: 'start' });
 
-    const selectField = (fieldId: FieldId) => {
-        setSearchParams(fieldId === 'all' ? {} : { field: fieldId }, { replace: true });
+    const changeConditions = (nextConditions: SearchConditions) => {
+        setKeyword(nextConditions.keyword);
+        setPickedKeywords(nextConditions.pickedKeywords);
+        const nextParams = new URLSearchParams(nextConditions.fieldIds.map((fieldId) => ['field', fieldId]));
+        if (nextParams.toString() !== searchParams.toString()) setSearchParams(nextParams, { replace: true });
         scrollToFirstArtwork();
     };
 
@@ -82,12 +92,6 @@ export default function MallPage() {
         );
     };
 
-    const changeKeyword = (nextKeyword: string) => {
-        setKeyword(nextKeyword);
-        closeArtwork();
-        scrollToFirstArtwork();
-    };
-
     const changeSort = (nextSortId: SortId) => {
         setSortId(nextSortId);
         closeArtwork();
@@ -106,14 +110,14 @@ export default function MallPage() {
             ref={pageRef}
             className={clsx(
                 '@container relative isolate w-full min-h-full text-art-ink bg-white scheme-light',
-                // MallHeader의 메뉴 줄(4rem)과 아래 children 줄(6.25rem)을 더한 높이입니다.
-                '[--header-height:10.25rem]',
+                // MallHeader의 메뉴 줄(4rem)과 아래 children 줄(3.75rem)을 더한 높이입니다.
+                '[--header-height:7.75rem]',
             )}
         >
             <AnimatePresence initial={false}>
                 <motion.div
-                    key={selectedTab.id}
-                    className={clsx('absolute inset-0 -z-10', selectedTab.wallClassName)}
+                    key={wallClassName}
+                    className={clsx('absolute inset-0 -z-10', wallClassName)}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -123,27 +127,19 @@ export default function MallPage() {
             </AnimatePresence>
             <MallHeader cartCount={cartCount} onOpenCart={openCart}>
                 <WallToolbar
-                    keyword={keyword}
-                    sortId={sortId}
+                    conditions={conditions}
+                    matchedArtworks={matchedArtworks}
                     artworkCount={visibleArtworks.length}
-                    onChangeKeyword={changeKeyword}
+                    sortId={sortId}
+                    onChangeConditions={changeConditions}
                     onChangeSort={changeSort}
-                />
-                <FieldTabList
-                    artworks={matchedArtworks}
-                    selectedFieldId={selectedTab.id}
-                    panelId={PANEL_ID}
-                    onSelectField={selectField}
                 />
             </MallHeader>
 
             <div className={clsx('mx-auto max-w-384 px-5 pt-3 pb-24', md('px-10 pt-3 pb-32'))}>
                 <motion.div
-                    key={selectedTab.id}
-                    id={PANEL_ID}
+                    key={conditions.fieldIds.join()}
                     className={clsx('mt-5', md('mt-7'))}
-                    role="tabpanel"
-                    aria-labelledby={`mall-tab-${selectedTab.id}`}
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, ease: 'easeOut' }}
@@ -152,7 +148,7 @@ export default function MallPage() {
                         <ArtworkWall
                             artworks={visibleArtworks}
                             openedArtworkId={openedArtwork?.id}
-                            isLastRowNatural={isAllSelected}
+                            isLastRowNatural={selectedFields.length !== 1}
                             detail={
                                 openedArtwork && (
                                     <ArtworkDetail
@@ -173,18 +169,22 @@ export default function MallPage() {
                         />
                     ) : (
                         <div className="py-20 flex flex-col items-center text-center">
-                            <p className="text-lg font-bold break-keep">‘{keyword}’ 검색 결과가 없습니다</p>
+                            <p className="text-lg font-bold break-keep">조건에 맞는 작품이 없습니다</p>
                             <p className="mt-1 text-base leading-relaxed text-art-muted break-keep">
-                                {matchedArtworks.length > 0
-                                    ? `다른 분야에는 맞는 작품이 ${matchedArtworks.length}점 있습니다.`
+                                {hasMatchInOtherFields
+                                    ? `다른 유형에는 맞는 작품이 ${matchedArtworks.length}점 있습니다.`
                                     : '작품이나 작가 이름, 유화나 펜 같은 재료로 찾아보세요.'}
                             </p>
                             <button
                                 className="mt-6 h-12 px-6 rounded-full border border-art-ink/40 text-base font-bold cursor-pointer transition-colors hover:border-art-ink hover:bg-art-ink/5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-art-ink motion-reduce:transition-none"
                                 type="button"
-                                onClick={() => (matchedArtworks.length > 0 ? selectField('all') : changeKeyword(''))}
+                                onClick={() =>
+                                    changeConditions(
+                                        hasMatchInOtherFields ? { ...conditions, fieldIds: [] } : EMPTY_CONDITIONS,
+                                    )
+                                }
                             >
-                                {matchedArtworks.length > 0 ? '전체 분야에서 보기' : '검색어 지우기'}
+                                {hasMatchInOtherFields ? '모든 유형에서 보기' : '조건 모두 지우기'}
                             </button>
                         </div>
                     )}

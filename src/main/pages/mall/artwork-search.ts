@@ -1,4 +1,15 @@
 import type { Artwork } from './artworks';
+import type { FieldId } from './field-options';
+
+export interface SearchConditions {
+    /** 검색창에 직접 적은 글자입니다. */
+    keyword: string;
+    /** 상세 검색에서 고른 추천 검색어와 인기 검색어입니다. */
+    pickedKeywords: string[];
+    fieldIds: FieldId[];
+}
+
+export const EMPTY_CONDITIONS: SearchConditions = { keyword: '', pickedKeywords: [], fieldIds: [] };
 
 export const SORT_OPTIONS = [
     { id: 'new', name: '최근 등록순' },
@@ -20,11 +31,20 @@ const COMPARE_ARTWORKS: Record<SortId, (first: Artwork, second: Artwork) => numb
 /** 띄어쓰기를 다르게 적어도 찾을 수 있게 합니다. */
 const normalizeText = (text: string) => text.toLowerCase().replace(/\s/g, '');
 
-export const searchArtworks = (artworks: Artwork[], keyword: string) => {
-    const normalizedKeyword = normalizeText(keyword);
-    return artworks.filter(({ title, artistName, field, material }) =>
-        [title, artistName, field.name, material].some((text) => normalizeText(text).includes(normalizedKeyword)),
+const hasKeyword = ({ title, artistName, field, material, imageAlt }: Artwork, keyword: string) =>
+    [title, artistName, field.name, material, imageAlt].some((text) =>
+        normalizeText(text).includes(normalizeText(keyword)),
     );
-};
+
+/** 고른 검색어는 하나만 맞아도 되고, 직접 적은 검색어는 반드시 맞아야 합니다. */
+export const searchArtworks = (
+    artworks: Artwork[],
+    { keyword, pickedKeywords }: Pick<SearchConditions, 'keyword' | 'pickedKeywords'>,
+) =>
+    artworks.filter(
+        (artwork) =>
+            hasKeyword(artwork, keyword) &&
+            (pickedKeywords.length === 0 || pickedKeywords.some((picked) => hasKeyword(artwork, picked))),
+    );
 
 export const sortArtworks = (artworks: Artwork[], sortId: SortId) => artworks.toSorted(COMPARE_ARTWORKS[sortId]);

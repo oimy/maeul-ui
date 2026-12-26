@@ -63,7 +63,7 @@ export default function MallHeader({ cartCount, children, onOpenCart }: MallHead
                     </button>
                 </div>
             </div>
-            <div className={clsx('mx-auto max-w-384 h-25 px-5 flex flex-col justify-between', md('px-10'))}>
+            <div className={clsx('mx-auto max-w-384 h-15 px-5', md('px-10'))}>
                 {children}
             </div>
         </header>

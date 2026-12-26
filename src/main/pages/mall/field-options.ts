@@ -1,8 +1,8 @@
 import { FIELDS } from '@pages/art/gallery/fields';
 
-export type FieldId = keyof typeof FIELDS | 'all';
+export type FieldId = keyof typeof FIELDS;
 
-interface FieldTab {
+interface FieldOption {
     id: FieldId;
     name: string;
     /** 작품이 걸리는 벽의 색입니다. */
@@ -10,13 +10,10 @@ interface FieldTab {
     strokeColors: [string, string];
 }
 
-export const FIELD_TABS: FieldTab[] = [
-    {
-        id: 'all',
-        name: '전체',
-        wallClassName: 'bg-linear-to-br from-[#fdf6ec] via-[#f6f3f8] to-[#e6f2f2]',
-        strokeColors: ['#ffc9a8', '#f7b6cd'],
-    },
+/** 분야를 하나만 고르지 않았을 때의 벽 색입니다. */
+export const DEFAULT_WALL_CLASS_NAME = 'bg-linear-to-br from-[#fdf6ec] via-[#f6f3f8] to-[#e6f2f2]';
+
+export const FIELD_OPTIONS: FieldOption[] = [
     {
         id: 'watercolor',
         name: FIELDS.watercolor.name,

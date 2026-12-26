@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { type KeyboardEvent, useEffect, useRef } from 'react';
 import type { Artwork } from './artworks';
-import { FIELD_TABS } from './field-tabs';
+import { FIELD_OPTIONS } from './field-options';
 import MagnifiedImage from './magnified-image.component';
 import { formatPrice, FREE_SHIPPING_THRESHOLD } from './price';
 import { scrollToElement } from './scroll-to-element';
@@ -37,7 +37,7 @@ export default function ArtworkDetail({
     const titleRef = useRef<HTMLHeadingElement>(null);
     const shouldReduceMotion = useReducedMotion();
     const isSoldOut = artwork.stockCount === 0;
-    const wallClassName = FIELD_TABS.find(({ name }) => name === artwork.field.name)?.wallClassName;
+    const wallClassName = FIELD_OPTIONS.find(({ name }) => name === artwork.field.name)?.wallClassName;
     const details = [
         { label: '재료', content: artwork.material },
         { label: '크기', content: artwork.size },

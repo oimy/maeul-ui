@@ -1,68 +1,42 @@
 import { md } from '@css/container';
 import clsx from 'clsx';
-import { ChevronDown, Search, X } from 'lucide-react';
-import { useRef } from 'react';
-import { SORT_OPTIONS, type SortId } from './artwork-search';
+import { ChevronDown } from 'lucide-react';
+import { type SearchConditions, SORT_OPTIONS, type SortId } from './artwork-search';
+import type { Artwork } from './artworks';
+import SearchBox from './search-box.component';
 
 interface WallToolbarProps {
-    keyword: string;
-    sortId: SortId;
+    conditions: SearchConditions;
+    /** 유형 조건을 빼고 검색어에만 맞는 작품입니다. */
+    matchedArtworks: Artwork[];
+    /** 지금 목록에 보이는 작품 수입니다. */
     artworkCount: number;
-    onChangeKeyword: (keyword: string) => void;
+    sortId: SortId;
+    onChangeConditions: (conditions: SearchConditions) => void;
     onChangeSort: (sortId: SortId) => void;
 }
 
 export default function WallToolbar({
-    keyword,
-    sortId,
+    conditions,
+    matchedArtworks,
     artworkCount,
-    onChangeKeyword,
+    sortId,
+    onChangeConditions,
     onChangeSort,
 }: WallToolbarProps) {
-    const searchRef = useRef<HTMLInputElement>(null);
-
     const handleChangeSort = (sortName: string) => {
         const sortOption = SORT_OPTIONS.find(({ id }) => id === sortName);
         if (sortOption) onChangeSort(sortOption.id);
     };
 
-    const handleClear = () => {
-        onChangeKeyword('');
-        searchRef.current?.focus();
-    };
-
     return (
         <div className={clsx('flex items-center justify-between gap-2.5', md('gap-5'))}>
-            <div className={clsx('relative min-w-0 flex-1', md('max-w-md'))} role="search">
-                <Search
-                    className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-art-muted pointer-events-none"
-                    aria-hidden="true"
-                />
-                <input
-                    ref={searchRef}
-                    className={clsx(
-                        'w-full h-12 pl-11 rounded-full border border-art-ink/30 bg-white/80 text-base',
-                        'placeholder:text-art-muted transition-colors hover:border-art-ink/60 focus-visible:outline-3 focus-visible:outline-art-ink [&::-webkit-search-cancel-button]:hidden motion-reduce:transition-none',
-                        keyword ? 'pr-12' : 'pr-3',
-                    )}
-                    type="search"
-                    enterKeyHint="search"
-                    placeholder="작품, 작가, 재료 검색"
-                    aria-label="작품 검색"
-                    value={keyword}
-                    onChange={(event) => onChangeKeyword(event.target.value)}
-                />
-                {keyword && (
-                    <button
-                        className="absolute right-1 top-1 size-10 flex items-center justify-center rounded-full cursor-pointer hover:bg-art-ink/6 focus-visible:outline-3 focus-visible:outline-art-ink"
-                        type="button"
-                        aria-label="검색어 지우기"
-                        onClick={handleClear}
-                    >
-                        <X className="size-5" aria-hidden="true" />
-                    </button>
-                )}
-            </div>
+            <SearchBox
+                conditions={conditions}
+                matchedArtworks={matchedArtworks}
+                artworkCount={artworkCount}
+                onChange={onChangeConditions}
+            />
             <div className="relative shrink-0">
                 <select
                     className="h-12 pl-5 pr-11 appearance-none rounded-full border border-art-ink/30 bg-white/80 text-base cursor-pointer transition-colors hover:border-art-ink/60 focus-visible:outline-3 focus-visible:outline-art-ink motion-reduce:transition-none"
