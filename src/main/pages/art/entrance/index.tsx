@@ -7,6 +7,7 @@ import clsx from 'clsx';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router';
 import BlankCanvas from './blank-canvas.component';
 
 const PREVIEW_ARTWORKS = [
@@ -15,24 +16,22 @@ const PREVIEW_ARTWORKS = [
     { image: colorShapesImage, gathered: { x: '0%', rotate: 0 }, spread: { x: '0%', rotate: -2 } },
 ];
 
-interface EntranceButtonProps {
+interface EntranceDoorProps {
     title: string;
     description: string;
     children: ReactNode;
-    onClick: () => void;
+    /** 이동할 주소나 눌렀을 때 할 일 중 하나를 넘깁니다. */
+    action: string | (() => void);
 }
 
-function EntranceButton({ title, description, children, onClick }: EntranceButtonProps) {
-    return (
-        <button
-            className={clsx(
-                'group/entrance w-full px-6 flex-1 flex items-center gap-10 text-left cursor-pointer',
-                md('w-1/2 px-8 pt-[5svh] pb-[11svh] flex-none flex-col gap-0 text-center'),
-                'focus-visible:outline-3 focus-visible:-outline-offset-8 focus-visible:outline-white',
-            )}
-            type="button"
-            onClick={onClick}
-        >
+function EntranceDoor({ title, description, children, action }: EntranceDoorProps) {
+    const className = clsx(
+        'group/entrance w-full px-6 flex-1 flex items-center gap-10 text-left cursor-pointer',
+        md('w-1/2 px-8 pt-[5svh] pb-[11svh] flex-none flex-col gap-0 text-center'),
+        'focus-visible:outline-3 focus-visible:-outline-offset-8 focus-visible:outline-white',
+    );
+    const content = (
+        <>
             <span className={clsx('relative z-10 min-w-0 flex flex-col items-start', md('items-center'))}>
                 <span
                     className={clsx(
@@ -59,6 +58,16 @@ function EntranceButton({ title, description, children, onClick }: EntranceButto
             >
                 {children}
             </span>
+        </>
+    );
+
+    return typeof action === 'string' ? (
+        <Link className={className} to={action}>
+            {content}
+        </Link>
+    ) : (
+        <button className={className} type="button" onClick={action}>
+            {content}
         </button>
     );
 }
@@ -71,7 +80,7 @@ export default function EntrancePartial({ onBrowse }: { onBrowse: () => void }) 
             className={clsx('relative w-full pt-10 pb-[16svh] flex-1 flex flex-col', md('pt-0 pb-0 flex-row'))}
             aria-label="작품 구경하기와 등록하기"
         >
-            <EntranceButton title="작품 구경하기" description="많은 작품을 만나보세요." onClick={onBrowse}>
+            <EntranceDoor title="작품 구경하기" description="많은 작품을 만나보세요." action="/mall">
                 {PREVIEW_ARTWORKS.map(({ image, gathered, spread }, artworkIndex) => (
                     <motion.span
                         key={image}
@@ -96,7 +105,7 @@ export default function EntrancePartial({ onBrowse }: { onBrowse: () => void }) 
                         />
                     </motion.span>
                 ))}
-            </EntranceButton>
+            </EntranceDoor>
             <hr
                 className={clsx(
                     'w-30 mt-12 shrink-0 h-px mx-6 border-0 bg-linear-to-r from-transparent via-white/60 to-transparent',
@@ -104,13 +113,13 @@ export default function EntrancePartial({ onBrowse }: { onBrowse: () => void }) 
                     md('hidden'),
                 )}
             />
-            <EntranceButton
+            <EntranceDoor
                 title="작품 등록하기"
                 description="서랍 속 그림도 좋아요. 당신의 첫 획을 걸어보세요."
-                onClick={() => toast.info('작품 등록은 아직 준비하고 있어요. 곧 열겠습니다.')}
+                action={() => toast.info('작품 등록은 아직 준비하고 있어요. 곧 열겠습니다.')}
             >
                 <BlankCanvas />
-            </EntranceButton>
+            </EntranceDoor>
             <button
                 className={clsx(
                     'absolute h-fit left-1/2 bottom-[1.5svh] -translate-x-1/2 px-4 py-1 flex flex-col items-center',
