@@ -1,5 +1,4 @@
 import LogoSvg from '@assets/logo.svg?react';
-import { toast } from '@components/toast';
 import { md } from '@css/container';
 import clsx from 'clsx';
 import { ShoppingBag } from 'lucide-react';
@@ -33,13 +32,12 @@ export default function MallHeader({ cartCount, children, onOpenCart }: MallHead
                 </Link>
                 <MainNavigation className={clsx('order-last -mr-2', md('order-0 mr-auto'))} />
                 <div className="flex items-center gap-1.5">
-                    <button
-                        className="h-11 px-4 rounded-full text-base cursor-pointer transition-colors hover:bg-art-ink/6 focus-visible:outline-3 focus-visible:outline-art-ink motion-reduce:transition-none"
-                        type="button"
-                        onClick={() => toast.info('작품 판매 등록은 아직 준비하고 있어요. 곧 열겠습니다.')}
+                    <Link
+                        className="h-11 px-4 flex items-center rounded-full text-base cursor-pointer transition-colors hover:bg-art-ink/6 focus-visible:outline-3 focus-visible:outline-art-ink motion-reduce:transition-none"
+                        to="/writer"
                     >
                         내 작품 팔기
-                    </button>
+                    </Link>
                     <button
                         className="relative size-11 flex items-center justify-center rounded-full cursor-pointer transition-colors hover:bg-art-ink/6 focus-visible:outline-3 focus-visible:outline-art-ink motion-reduce:transition-none"
                         type="button"

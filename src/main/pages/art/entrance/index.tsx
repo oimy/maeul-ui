@@ -1,7 +1,6 @@
 import colorShapesImage from '@assets/artworks/color-shapes.jpg';
 import sunsetSeaImage from '@assets/artworks/sunset-sea.jpg';
 import whaleEveningImage from '@assets/artworks/whale-evening.jpg';
-import { toast } from '@components/toast';
 import { md } from '@css/container';
 import clsx from 'clsx';
 import { ArrowRight, ChevronDown } from 'lucide-react';
@@ -20,11 +19,10 @@ interface EntranceDoorProps {
     title: string;
     description: string;
     children: ReactNode;
-    /** 이동할 주소나 눌렀을 때 할 일 중 하나를 넘깁니다. */
-    action: string | (() => void);
+    to: string;
 }
 
-function EntranceDoor({ title, description, children, action }: EntranceDoorProps) {
+function EntranceDoor({ title, description, children, to }: EntranceDoorProps) {
     const className = clsx(
         'group/entrance w-full px-6 flex-1 flex items-center gap-10 text-left cursor-pointer',
         md('w-1/2 px-8 pt-[5svh] pb-[11svh] flex-none flex-col gap-0 text-center'),
@@ -61,14 +59,10 @@ function EntranceDoor({ title, description, children, action }: EntranceDoorProp
         </>
     );
 
-    return typeof action === 'string' ? (
-        <Link className={className} to={action}>
+    return (
+        <Link className={className} to={to}>
             {content}
         </Link>
-    ) : (
-        <button className={className} type="button" onClick={action}>
-            {content}
-        </button>
     );
 }
 
@@ -80,7 +74,7 @@ export default function EntrancePartial({ onBrowse }: { onBrowse: () => void }) 
             className={clsx('relative w-full pt-10 pb-[16svh] flex-1 flex flex-col', md('pt-0 pb-0 flex-row'))}
             aria-label="작품 구경하기와 등록하기"
         >
-            <EntranceDoor title="작품 구경하기" description="많은 작품을 만나보세요." action="/mall">
+            <EntranceDoor title="작품 구경하기" description="많은 작품을 만나보세요." to="/mall">
                 {PREVIEW_ARTWORKS.map(({ image, gathered, spread }, artworkIndex) => (
                     <motion.span
                         key={image}
@@ -116,7 +110,7 @@ export default function EntrancePartial({ onBrowse }: { onBrowse: () => void }) 
             <EntranceDoor
                 title="작품 등록하기"
                 description="서랍 속 그림도 좋아요. 당신의 첫 획을 걸어보세요."
-                action={() => toast.info('작품 등록은 아직 준비하고 있어요. 곧 열겠습니다.')}
+                to="/writer"
             >
                 <BlankCanvas />
             </EntranceDoor>
