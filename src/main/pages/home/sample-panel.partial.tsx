@@ -23,7 +23,9 @@ export default function SamplePanelPartial({
                     {title}
                 </h2>
                 {subtitles.map((subtitle) => (
-                    <p className="text-[#536074] text-lg leading-relaxed break-keep">{subtitle}</p>
+                    <p key={subtitle} className="text-[#536074] text-lg leading-relaxed break-keep">
+                        {subtitle}
+                    </p>
                 ))}
             </header>
 
