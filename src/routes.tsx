@@ -3,6 +3,8 @@ import MallPage from '@pages/art/mall';
 import WriterPage from '@pages/art/writer';
 import FabricPage from '@pages/fabric';
 import HomePage from '@pages/home';
+import OfficePage from '@pages/office';
+import QueryPage from '@pages/query';
 import ResumePage from '@pages/resume';
 import type { ReactNode } from 'react';
 
@@ -29,18 +31,28 @@ export const ROUTE_MILESTONES: RouteMilestone[] = [
         page: <ResumePage />,
     },
     {
-        title: '첫획',
+        title: '마을',
         path: '/art',
         page: <ArtPage />,
     },
     {
-        title: '첫획 작품 구경하기',
+        title: '마을 작품 구경하기',
         path: '/mall',
         page: <MallPage />,
     },
     {
-        title: '첫획 작품 등록하기',
+        title: '마을 작품 등록하기',
         path: '/writer',
         page: <WriterPage />,
+    },
+    {
+        title: 'draw.io 표를 MySQL 쿼리로',
+        path: '/query',
+        page: <QueryPage />,
+    },
+    {
+        title: '조선 클로드 오피스',
+        path: '/office',
+        page: <OfficePage />,
     },
 ];

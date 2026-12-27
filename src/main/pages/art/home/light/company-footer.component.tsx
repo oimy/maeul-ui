@@ -8,7 +8,7 @@ const COMPANY_DETAILS = [
     { label: '대표', content: '홍길동' },
     { label: '사업자등록번호', content: '000-00-00000' },
     { label: '통신판매업신고', content: '제0000-서울마을-0000호' },
-    { label: '주소', content: '서울특별시 마을구 첫획로 1, 2층' },
+    { label: '주소', content: '서울특별시 마을구 마을로 1, 2층' },
 ];
 
 const CONTACTS = [

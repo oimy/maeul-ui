@@ -1,0 +1,46 @@
+import artPreviewImage from '@assets/previews/art.jpg';
+import fabricPreviewImage from '@assets/previews/fabric.jpg';
+import joseonOfficePreviewImage from '@assets/previews/joseon-office.jpg';
+import resumePreviewImage from '@assets/previews/resume.jpg';
+import { Sample } from './sample-card.component';
+
+export const HOMEPAGE_FIRST_SAMPLES: Sample[] = [
+    {
+        path: '/fabric',
+        name: '마을 패브릭',
+        category: '쇼핑몰',
+        description: '린넨, 코튼, 울, 실크 원단을 소개하고 판매하는 홈페이지입니다.',
+        previewImage: fabricPreviewImage,
+        panelClassName: 'bg-linear-to-br from-[#e3f1e6] to-[#c9e2d6]',
+    },
+    {
+        path: '/resume',
+        name: '장난감 발명가 홍길동',
+        category: '이력서',
+        description: '뒤집어 보는 명함과 직접 만든 장난감 영상으로 자신을 소개하는 홈페이지입니다.',
+        previewImage: resumePreviewImage,
+        panelClassName: 'bg-linear-to-br from-[#ffeadb] to-[#f8d3d6]',
+    },
+];
+
+export const HOMEPAGE_GROW_SAMPLES: Sample[] = [
+    {
+        path: '/art',
+        name: '마을 아트',
+        category: '미술 거래 플랫폼',
+        description: '아마추어 작가의 그림을 붓질 한 줄을 따라 감상하고 살 수 있는 홈페이지입니다.',
+        previewImage: artPreviewImage,
+        panelClassName: 'bg-linear-to-br from-[#e6e3fa] to-[#c9e4f2]',
+    },
+];
+
+export const GAME_PIXEL_SAMPLES: Sample[] = [
+    {
+        path: '/office',
+        name: '조선 클로드 오피스',
+        category: '픽셀 아트 게임',
+        description: '동물이 되어 한옥에서 일하는 클로드들을 만나고 말을 거는 게임입니다.',
+        previewImage: joseonOfficePreviewImage,
+        panelClassName: 'bg-linear-to-br from-[#fbeccb] to-[#dfe3c4]',
+    },
+];
