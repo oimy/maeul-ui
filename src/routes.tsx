@@ -3,6 +3,7 @@ import MallPage from '@pages/art/mall';
 import WriterPage from '@pages/art/writer';
 import FabricPage from '@pages/fabric';
 import HomePage from '@pages/home';
+import QueryPage from '@pages/query';
 import ResumePage from '@pages/resume';
 import type { ReactNode } from 'react';
 
@@ -42,5 +43,10 @@ export const ROUTE_MILESTONES: RouteMilestone[] = [
         title: '첫획 작품 등록하기',
         path: '/writer',
         page: <WriterPage />,
+    },
+    {
+        title: 'draw.io 표를 MySQL 쿼리로',
+        path: '/query',
+        page: <QueryPage />,
     },
 ];
