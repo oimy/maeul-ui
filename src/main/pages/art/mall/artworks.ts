@@ -14,8 +14,8 @@ import oldBicycleImage from '@assets/artworks/old-bicycle.jpg';
 import sleepingCatImage from '@assets/artworks/sleeping-cat.jpg';
 import starlitCampImage from '@assets/artworks/starlit-camp.jpg';
 import threeLemonsImage from '@assets/artworks/three-lemons.jpg';
-import { GALLERY_SCENES, type Artwork as GalleryArtwork } from '@pages/art/gallery/artworks';
-import { FIELDS } from '@pages/art/gallery/fields';
+import { GALLERY_SCENES, type Artwork as GalleryArtwork } from '@pages/art/home/gallery/artworks';
+import { FIELDS } from '@pages/art/home/gallery/fields';
 
 type ArtworkProfile = Pick<
     GalleryArtwork,
@@ -193,8 +193,7 @@ export const ARTWORKS: Artwork[] = [
         imageWidth: 1000,
         imageHeight: 960,
         imageAlt: '노란 레몬 세 개와 초록 잎을 그린 수채화',
-        description:
-            '입안에 침이 고이는 노랑을 찾느라 같은 레몬을 열한 번 그렸습니다. 이 그림이 열두 번째입니다.',
+        description: '입안에 침이 고이는 노랑을 찾느라 같은 레몬을 열한 번 그렸습니다. 이 그림이 열두 번째입니다.',
         price: 120_000,
         material: '종이에 수채',
         size: '30 × 29cm',

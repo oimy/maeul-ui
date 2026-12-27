@@ -1,5 +1,5 @@
 import { md } from '@css/container';
-import { formatPrice } from '@pages/mall/price';
+import { formatPrice } from '@pages/art/mall/price';
 import clsx from 'clsx';
 import { useState } from 'react';
 import { getArtworkStatus, getSoldCount, getSoldPrice, type MyArtwork } from './artworks';

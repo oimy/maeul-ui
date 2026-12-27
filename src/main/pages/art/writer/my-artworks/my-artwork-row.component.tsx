@@ -1,6 +1,6 @@
 import { lg, md } from '@css/container';
-import { FIELD_OPTIONS } from '@pages/mall/field-options';
-import { formatPrice } from '@pages/mall/price';
+import { FIELD_OPTIONS } from '@pages/art/mall/field-options';
+import { formatPrice } from '@pages/art/mall/price';
 import clsx from 'clsx';
 import { CircleCheck, Hourglass, Store } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';

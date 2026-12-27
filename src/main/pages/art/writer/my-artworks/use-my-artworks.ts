@@ -1,4 +1,4 @@
-import { FIELD_OPTIONS } from '@pages/mall/field-options';
+import { FIELD_OPTIONS } from '@pages/art/mall/field-options';
 import { useState } from 'react';
 import { type MyArtwork, PAST_ARTWORKS } from './artworks';
 

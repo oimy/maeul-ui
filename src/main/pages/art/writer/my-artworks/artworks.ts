@@ -1,7 +1,7 @@
 import persimmonHouseImage from '@assets/artworks/persimmon-house.jpg';
 import winterLighthouseImage from '@assets/artworks/winter-lighthouse.jpg';
-import { type Artwork, ARTWORKS } from '@pages/mall/artworks';
-import type { FieldId } from '@pages/mall/field-options';
+import { type Artwork, ARTWORKS } from '@pages/art/mall/artworks';
+import type { FieldId } from '@pages/art/mall/field-options';
 
 interface Sale {
     id: string;

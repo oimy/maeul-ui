@@ -1,6 +1,6 @@
-import useSceneScroll from '../../hooks/use-scene-scroll';
-import { GALLERY_SCENES } from './gallery/artworks';
+import useSceneScroll from '../../../hooks/use-scene-scroll';
 import GalleryPartial from './gallery';
+import { GALLERY_SCENES } from './gallery/artworks';
 import HeroPartial from './hero';
 import LightPartial from './light';
 import SceneNavigation from './scene-navigation.component';
