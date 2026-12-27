@@ -27,7 +27,7 @@ export default function SamplePanelPartial({
                 ))}
             </header>
 
-            <section className={clsx('mt-7', md('mt-8'))} aria-label="홈페이지 샘플 목록">
+            <section className={clsx('mt-7', md('mt-8'))} aria-label={`${title} 샘플 목록`}>
                 <ul className={clsx('grid gap-12', md('grid-cols-2 gap-8'), lg('grid-cols-3'))}>
                     {samples.map((sample) => (
                         <li key={sample.path}>
