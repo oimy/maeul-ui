@@ -30,17 +30,17 @@ export const ROUTE_MILESTONES: RouteMilestone[] = [
         page: <ResumePage />,
     },
     {
-        title: '첫획',
+        title: '마을',
         path: '/art',
         page: <ArtPage />,
     },
     {
-        title: '첫획 작품 구경하기',
+        title: '마을 작품 구경하기',
         path: '/mall',
         page: <MallPage />,
     },
     {
-        title: '첫획 작품 등록하기',
+        title: '마을 작품 등록하기',
         path: '/writer',
         page: <WriterPage />,
     },
