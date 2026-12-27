@@ -1,3 +1,4 @@
+import artPreviewImage from '@assets/previews/art.jpg';
 import fabricPreviewImage from '@assets/previews/fabric.jpg';
 import resumePreviewImage from '@assets/previews/resume.jpg';
 import { lg, md } from '@css/container';
@@ -22,6 +23,14 @@ const SAMPLES: Sample[] = [
         previewImage: resumePreviewImage,
         panelClassName: 'bg-linear-to-br from-[#ffeadb] to-[#f8d3d6]',
     },
+    {
+        path: '/art',
+        name: '첫획',
+        category: '미술 거래 플랫폼',
+        description: '아마추어 작가의 그림을 붓질 한 줄을 따라 감상하고 살 수 있는 홈페이지입니다.',
+        previewImage: artPreviewImage,
+        panelClassName: 'bg-linear-to-br from-[#e6e3fa] to-[#c9e4f2]',
+    },
 ];
 
 export default function HomePage() {
@@ -37,8 +46,9 @@ export default function HomePage() {
                                 lg('text-6xl leading-tight'),
                             )}
                         >
-                            우리 함께 홈페이지 키우기 샘플
+                            우리 함께 홈페이지 키우기
                         </h1>
+                        <h2>처음 홈페이지 만나기 예시</h2>
                         <p className="max-w-xl mt-5 text-[#536074] text-lg leading-relaxed break-keep">
                             샘플마다 세 단계의 화면이 있습니다. <br />
                             1단계부터 3단계까지 바꿔 보며 무엇이 달라지는지 확인해 보세요.
@@ -47,7 +57,7 @@ export default function HomePage() {
                 </header>
 
                 <section className={clsx('mt-14', md('mt-16'))} aria-label="홈페이지 샘플 목록">
-                    <ul className={clsx('grid gap-12', md('grid-cols-2 gap-8'))}>
+                    <ul className={clsx('grid gap-12', md('grid-cols-2 gap-8'), lg('grid-cols-3'))}>
                         {SAMPLES.map((sample) => (
                             <li key={sample.path}>
                                 <SampleCard sample={sample} />

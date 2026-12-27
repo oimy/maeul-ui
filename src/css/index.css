@@ -3,6 +3,10 @@
 @source '../../node_modules/.cache/container-classes.txt';
 
 @theme {
+    --color-art-ink: #20302f;
+    --color-art-muted: #42514f;
+    --color-art-pink: #d13d6c;
+    --color-art-teal: #1f7f86;
     --animate-menu-pop: menu-pop 0.7s cubic-bezier(0.075, 0.82, 0.165, 1) forwards;
     --animate-logo-rotate: logo-rotate 6s cubic-bezier(0.4, 0, 0.55, 1) forwards;
     --animate-shake: shake 3s cubic-bezier(0, 0.5, 0.5, 1) infinite;
