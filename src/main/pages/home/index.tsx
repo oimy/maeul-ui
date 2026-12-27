@@ -8,7 +8,7 @@ export default function HomePage() {
     return (
         <div className="relative isolate w-full min-h-full text-[#263042] bg-linear-to-b from-white to-[#edf3fa] text-shadow-[0_0_10px_rgb(255_255_255/85%)] overflow-x-clip">
             <OilPaintBackground />
-            <div className={clsx('w-full m-10', md('px-8 pt-16 pb-28'))}>
+            <div className={clsx('w-full p-10', md('px-18 pt-26 pb-38'))}>
                 <h1
                     className={clsx(
                         'text-4xl font-bold leading-tight tracking-tight break-keep',
