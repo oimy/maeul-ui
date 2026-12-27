@@ -1,5 +1,5 @@
 import { md } from '@css/container';
-import MallDialog from '@pages/mall/mall-dialog.component';
+import MallDialog from '@pages/art/mall/mall-dialog.component';
 import clsx from 'clsx';
 import { Check, ChevronRight, ExternalLink } from 'lucide-react';
 import { type Ref, useId, useState } from 'react';

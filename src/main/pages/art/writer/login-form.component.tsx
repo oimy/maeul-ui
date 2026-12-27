@@ -1,5 +1,5 @@
 import { md } from '@css/container';
-import BlankCanvas from '@pages/art/entrance/blank-canvas.component';
+import BlankCanvas from '@pages/art/home/entrance/blank-canvas.component';
 import clsx from 'clsx';
 import { CircleAlert } from 'lucide-react';
 import { useForm } from 'react-hook-form';

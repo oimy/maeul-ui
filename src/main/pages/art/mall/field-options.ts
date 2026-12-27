@@ -1,4 +1,4 @@
-import { FIELDS } from '@pages/art/gallery/fields';
+import { FIELDS } from '@pages/art/home/gallery/fields';
 
 export type FieldId = keyof typeof FIELDS;
 

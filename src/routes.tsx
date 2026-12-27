@@ -1,9 +1,9 @@
-import ArtPage from '@pages/art';
+import ArtPage from '@pages/art/home';
+import MallPage from '@pages/art/mall';
+import WriterPage from '@pages/art/writer';
 import FabricPage from '@pages/fabric';
 import HomePage from '@pages/home';
-import MallPage from '@pages/mall';
 import ResumePage from '@pages/resume';
-import WriterPage from '@pages/writer';
 import type { ReactNode } from 'react';
 
 export interface RouteMilestone {

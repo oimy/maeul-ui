@@ -1,6 +1,6 @@
 import { lg, md } from '@css/container';
-import { DEFAULT_WALL_CLASS_NAME, FIELD_OPTIONS, type FieldId } from '@pages/mall/field-options';
-import { formatPrice } from '@pages/mall/price';
+import { DEFAULT_WALL_CLASS_NAME, FIELD_OPTIONS, type FieldId } from '@pages/art/mall/field-options';
+import { formatPrice } from '@pages/art/mall/price';
 import clsx from 'clsx';
 import { ChevronDown } from 'lucide-react';
 import { Controller, useController, useForm, useWatch } from 'react-hook-form';
