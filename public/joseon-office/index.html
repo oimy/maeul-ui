@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조선 클로드 오피스</title>
+<style>
+  :root { --ink: #171a28; --paper: #f3ead6; --clay: #e08a68; --dim: #c9c0ae; --lamp: #ffe0a0; --say: 17px; --l: max(12px, env(safe-area-inset-left)); --r: max(12px, env(safe-area-inset-right)); --t: max(12px, env(safe-area-inset-top)); --b: max(12px, env(safe-area-inset-bottom)); }
+  html, body { margin: 0; word-break: keep-all; height: 100%; background: #0d0f18; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { font: 16px/1.5 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; color: var(--paper); }
+  [hidden] { display: none !important; }
+  #view { position: fixed; left: 0; top: 0; display: block; height: 100dvh; outline: none; touch-action: none; image-rendering: pixelated; }
+  body.in #view { cursor: pointer; }
+  #veil { position: fixed; inset: 0; background: #0d0f18; transition: opacity .35s; pointer-events: none; } #veil.off { opacity: 0; }
+  button { font: inherit; color: inherit; border: 0; cursor: pointer; background: none; } button:focus-visible, select:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+  kbd { font: 600 13px/1 ui-monospace, Menlo, Consolas, monospace; display: inline-block; min-width: 12px; text-align: center; padding: 4px 6px; background: var(--paper); color: var(--ink); border-bottom: 2px solid #a99d84; }
+  canvas.px { image-rendering: pixelated; flex: none; }
+
+  #door { position: fixed; left: 0; right: 0; bottom: max(6vh, env(safe-area-inset-bottom)); text-align: center; }
+  #knock { font-size: 18px; font-weight: 600; color: #1b1017; background: var(--clay); padding: 14px 30px; min-height: 52px; box-shadow: 0 0 0 3px #1b1017, 0 0 0 5px var(--clay); } #knock:hover { background: #eb9b7a; } #knock:disabled { opacity: 0; } #knock:focus-visible { outline-offset: 7px; }
+  #who { border: 0; margin: 0 0 18px; padding: 0; } #who legend { margin: 0 auto 8px; padding: 4px 12px; background: #171a28e6; font-size: 15px; }
+  #kinds { display: inline-flex; gap: 6px; padding: 0 12px; } #kinds label { background: #171a28e6; padding: 6px 8px 4px; cursor: pointer; font-size: 14px; line-height: 1.3; min-width: 72px; } #kinds canvas { display: block; margin: 0 auto; width: 92px; height: 92px; }
+  #kinds input { position: absolute; opacity: 0; pointer-events: none; } #kinds label:has(:checked) { background: var(--clay); color: #1b1017; font-weight: 600; } #kinds label:has(:focus-visible) { outline: 3px solid var(--lamp); }
+  #doorkeys { margin: 14px 0 0; font-size: 14px; } #doorkeys span { background: #171a28e6; padding: 5px 10px; }
+
+  #sky { position: fixed; left: var(--l); top: var(--t); background: #171a28e0; padding: 8px 14px 9px; min-width: 148px; }
+  #sky strong { display: block; font-size: 17px; line-height: 1.3; } #sky span { font-size: 14px; color: var(--dim); font-variant-numeric: tabular-nums; } #sky i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--clay); width: 100%; transform-origin: left; }
+  #tools { position: fixed; right: var(--r); top: var(--t); display: flex; gap: 6px; } #tools button { background: #171a28e0; padding: 9px 13px; min-height: 44px; font-size: 14px; } #tools button:hover, #moves button:hover { background: #2c3148; }
+  #tools kbd, #moves kbd { margin-left: 7px; } @media (hover: none) { #tools kbd, #moves kbd, #keys, #doorkeys { display: none !important; } }
+
+  #tools button[aria-pressed=true]#b-roam { background: var(--clay); color: #1b1017; }
+  #b-ui { display: none; position: fixed; right: var(--r); top: calc(var(--t) + 50px); background: #171a28c0; padding: 9px 13px; min-height: 44px; font-size: 14px; } body.noui #b-ui { top: var(--t); } body.touch #b-ui { display: block; }
+  body.noui #card { display: none; }
+
+  #card { position: fixed; left: var(--l); bottom: var(--b); width: min(330px, calc(100vw - 24px)); box-sizing: border-box; background: #171a28f2; border-left: 4px solid #d97757; padding: 12px 16px 12px; }
+  #card h2 { font-size: 18px; margin: 0 36px 0 0; } #card p { margin: 0 0 6px; color: var(--dim); font-size: 14px; } #card ul { list-style: none; margin: 0; padding: 0; font-size: 15px; } #card li { display: flex; gap: 8px; padding: 1px 0; } #card li b { flex: 0 0 3.8em; font-weight: 400; color: var(--dim); }
+  #card li.doing, #card li.doing b { color: #ffd9a0; font-weight: 600; } #card li.done, #card li.off { color: #a39ca8; } #card li.done span { text-decoration: line-through; } #card li.off b { color: #9fb8dc; } #card li em { font-style: normal; color: #9fc4ec; margin-left: 4px; }
+  #bond { color: #ff9aa8; letter-spacing: 2px; } #shut { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; font-size: 20px; }
+  #moves { position: fixed; left: 50%; bottom: var(--b); transform: translateX(-50%); display: flex; gap: 5px; } #moves button { background: #171a28e0; padding: 9px 11px; min-height: 44px; font-size: 14px; white-space: nowrap; }
+  body.card #moves { left: calc(var(--l) + min(330px, 100vw - 24px) + 14px); transform: none; } body.card.right #card { left: auto; right: var(--r); border-left: 0; border-right: 4px solid #d97757; } body.card.right #moves { left: auto; right: calc(var(--r) + min(330px, 100vw - 24px) + 14px); }
+
+  .say { position: fixed; left: 0; top: 0; max-width: min(300px, 74vw); --skin: 243 234 214; color: #24120f; padding: 8px 15px 9px 12px; font-size: var(--say); line-height: 1.4; pointer-events: none; display: flex; gap: 9px; align-items: center; word-break: keep-all; opacity: 0; }
+  .say.on { opacity: 1; } /* the skin lies behind the words as one layer: clear as a whole, the words are not */
+  .say .skin { position: absolute; inset: 0; z-index: -1; opacity: var(--glass, .8); } .say .skin::before { content: ""; position: absolute; inset: 0; border: 2px solid #24120f; border-radius: 16px; background: rgb(var(--skin)); box-sizing: border-box; }
+  .say .skin::after { content: ""; position: absolute; left: var(--tip, 50%); bottom: -5px; width: 9px; height: 9px; margin-left: -6px; background: rgb(var(--skin)); border: solid #24120f; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; transform: rotate(45deg); }
+  .say canvas { width: 27px; height: 27px; } .say b { display: block; font-size: .74em; line-height: 1.2; color: #6b3a26; } .say.animal { --skin: 255 233 192; } .say.wild { --skin: 224 240 206; } .say.small { font-size: calc(var(--say) - 2px); }
+
+  #news { position: fixed; left: 0; right: 0; top: calc(var(--t) + 2px); text-align: center; pointer-events: none; opacity: 0; transition: opacity .4s; padding: 0 230px; } #news.on { opacity: 1; } #news span { display: inline-block; background: #d97757; color: #1b1017; font-weight: 600; padding: 8px 16px; word-break: keep-all; }
+  #hint { position: fixed; left: 0; right: 0; bottom: calc(var(--b) + 58px); padding: 0 12px; text-align: center; pointer-events: none; opacity: 0; transition: opacity .5s; } #hint.on { opacity: 1; } #hint span { display: inline-block; background: #171a28e6; padding: 8px 16px; word-break: keep-all; }
+
+  dialog { border: 0; padding: 0; background: var(--ink); color: inherit; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; box-shadow: 0 0 0 3px #1b1017, 0 0 0 6px var(--clay); } dialog::backdrop { background: #0d0f1899; }
+  dialog h2 { margin: 0; padding: 14px 18px 4px; font-size: 20px; } dialog > p { margin: 0; padding: 0 18px 10px; color: var(--dim); font-size: 14px; }
+  .row { display: flex; align-items: center; padding: 0 8px 0 18px; min-height: 44px; cursor: pointer; } .row > span { flex: 1; } .row > div { display: flex; align-items: center; } .row output { min-width: 9.5em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; } .row button { width: 44px; height: 44px; font-size: 16px; color: var(--dim); }
+  #rows, #people { outline: none; } @media (hover: hover) { #set .row { min-height: 38px; } #set .row button { height: 38px; } #set .row small { display: none; } #set .row[aria-selected=true] small { display: block; } }
+  .row[aria-selected=true] { background: var(--clay); color: #1b1017; } .row[aria-selected=true] button { color: #1b1017; } .row small { display: block; font-size: 13px; line-height: 1.3; opacity: .85; }
+  .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 5px 18px; padding: 10px 18px 10px; margin: 0; font-size: 14px; border-top: 1px solid #3a4058; } .keys div { display: flex; gap: 10px; align-items: baseline; } .keys dt { flex: 0 0 5.2em; } .keys kbd { padding: 3px 6px; } .keys dd { margin: 0; }
+  .end { display: flex; justify-content: flex-end; gap: 8px; padding: 6px 18px 12px; } .end button { background: #2c3148; padding: 9px 16px; min-height: 44px; } .end button:hover { background: #3a4058; }
+  #sky-says { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 0; padding: 0 18px 10px; font-size: 14px; } #sky-says dt { color: #9fc4ec; } #sky-says dd { margin: 0; }
+  #folk .row { padding: 2px 18px; } #folk .row small { display: inline; margin-left: 8px; } @media (hover: hover) { #folk .row { min-height: 36px; } } #folk .row output { min-width: 0; text-align: right; font-weight: 400; }
+  @media (max-width: 700px) { #tools kbd, #moves kbd, #doorkeys { display: none; } #tools { gap: 4px; } #sky { padding: 8px 12px 9px; min-width: 132px; } #kinds { display: inline-grid; grid-template-columns: repeat(3, auto); } #news { top: calc(var(--t) + 100px); padding: 0 12px; } #b-roam { font-size: 0 !important; } #b-roam::before { content: "산책"; font-size: 13px; } #moves, body.card #moves, body.card.right #moves { left: 0; right: 0; transform: none; overflow-x: auto; padding: 0 12px; } body.card #card { bottom: calc(var(--b) + 54px); } #tools button { padding: 9px 8px; font-size: 13px; } .row output { min-width: 7.5em; } }
+  @media (max-height: 560px) { #tools kbd, #moves kbd { display: none; } #tools button { padding: 9px 8px; } #moves button { padding: 9px 7px; font-size: 13px; } #card { max-height: calc(100dvh - 90px); overflow: auto; width: 270px; padding: 9px 12px; } #card h2 { font-size: 16px; } #card p { font-size: 13px; } #card ul { font-size: 14px; } body.card #moves { left: calc(var(--l) + 280px); } body.card.right #moves { left: auto; right: calc(var(--r) + 280px); } #who { margin-bottom: 10px; } #kinds canvas { width: 46px; height: 46px; } }
+  #test { position: fixed; left: 8px; top: 86px; background: #171a28e6; padding: 8px; font: 13px/1.5 ui-monospace, Menlo, monospace; }
+  #err { position: fixed; left: 8px; bottom: 8px; margin: 0; color: #ff9a8a; font: 12px/1.4 monospace; white-space: pre-wrap; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="한옥 마당에서 일하는 클로드들. 화살표 키로 동물을 움직이고, 스페이스 키로 가까운 클로드에게 말을 겁니다. ESC 키는 설정입니다."></canvas>
+<div id="veil"></div>
+<div id="door" hidden><fieldset id="who"><legend>어떤 동물로 놀러 갈까요?</legend><div id="kinds"></div></fieldset><button id="knock">대문 두드리기</button><p id="doorkeys"><span><kbd>←</kbd> <kbd>→</kbd> 동물 고르기 &nbsp; <kbd>Enter</kbd> 들어가기 &nbsp; <kbd>Esc</kbd> 설정</span></p></div>
+<div id="game" hidden>
+  <div id="sky"><strong></strong><span></span><i></i></div>
+  <button id="b-ui">메뉴</button>
+  <div id="tools"><button id="b-roam" aria-pressed="false">자동 돌아다니기<kbd>R</kbd></button><button id="b-folk">명부<kbd>B</kbd></button><button id="b-sound" aria-pressed="true">소리 끄기<kbd>M</kbd></button><button id="b-set">설정<kbd>Esc</kbd></button></div>
+  <div id="moves" role="toolbar" aria-label="동물의 몸짓"></div>
+  <section id="card" hidden aria-label="클로드의 할 일"><h2></h2><p></p><ul></ul><button id="shut" aria-label="닫기">×</button></section>
+</div>
+<div id="hint" role="status"><span></span></div>
+<div id="news" role="status"><span></span></div>
+<div id="talk" aria-live="polite"><div class="say" id="say"><i class="skin"></i><canvas class="px" width="9" height="9"></canvas><span><b></b><span></span></span></div></div><div class="say small" id="aside"><i class="skin"></i><canvas class="px" width="9" height="9"></canvas><span><b></b><span></span></span></div>
+<dialog id="set" aria-labelledby="set-h"><h2 id="set-h">설정</h2><p><kbd>↑</kbd> <kbd>↓</kbd> 고르기 &nbsp; <kbd>←</kbd> <kbd>→</kbd> 바꾸기 &nbsp; <kbd>Esc</kbd> 닫기</p><div id="rows" role="listbox" aria-label="설정 목록" tabindex="0"></div><dl class="keys" id="keys"></dl><div class="end"><button id="reset">처음 값으로</button><button id="set-x">닫기</button></div></dialog>
+<dialog id="folk" aria-labelledby="folk-h"><h2 id="folk-h">오늘의 명부</h2><p>고르면 동물이 곁으로 갑니다. 직업은 아침마다 새로 고릅니다.</p><dl id="sky-says"></dl><div id="people" role="listbox" aria-label="클로드 명부" tabindex="0"></div><div class="end"><button id="folk-x">닫기</button></div></dialog>
+<div id="test" hidden><div id="fps"></div></div>
+<pre id="err"></pre>
+<script>
+  addEventListener('error', (e) => { document.getElementById('err').textContent = String(e.message || e); });
+  addEventListener('unhandledrejection', (e) => { document.getElementById('err').textContent = String(e.reason && e.reason.stack || e.reason); });
+</script>
+<script type="module" src="js/visit.js"></script>
+</body>
+</html>

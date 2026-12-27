@@ -3,6 +3,7 @@ import MallPage from '@pages/art/mall';
 import WriterPage from '@pages/art/writer';
 import FabricPage from '@pages/fabric';
 import HomePage from '@pages/home';
+import OfficePage from '@pages/office';
 import QueryPage from '@pages/query';
 import ResumePage from '@pages/resume';
 import type { ReactNode } from 'react';
@@ -48,5 +49,10 @@ export const ROUTE_MILESTONES: RouteMilestone[] = [
         title: 'draw.io 표를 MySQL 쿼리로',
         path: '/query',
         page: <QueryPage />,
+    },
+    {
+        title: '조선 클로드 오피스',
+        path: '/office',
+        page: <OfficePage />,
     },
 ];
