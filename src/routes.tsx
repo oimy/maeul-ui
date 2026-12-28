@@ -2,6 +2,7 @@ import ArtPage from '@pages/art/home';
 import MallPage from '@pages/art/mall';
 import WriterPage from '@pages/art/writer';
 import FabricPage from '@pages/fabric';
+import GiffyPage from '@pages/giffy';
 import HomePage from '@pages/home';
 import OfficePage from '@pages/office';
 import QueryPage from '@pages/query';
@@ -49,6 +50,11 @@ export const ROUTE_MILESTONES: RouteMilestone[] = [
         title: 'draw.io 표를 MySQL 쿼리로',
         path: '/query',
         page: <QueryPage />,
+    },
+    {
+        title: 'GIF와 이미지 변환',
+        path: '/giffy',
+        page: <GiffyPage />,
     },
     {
         title: '조선 클로드 오피스',
