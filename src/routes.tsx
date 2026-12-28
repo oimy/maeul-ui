@@ -8,6 +8,7 @@ import OfficePage from '@pages/office';
 import QueryPage from '@pages/query';
 import ResumePage from '@pages/resume';
 import type { ReactNode } from 'react';
+import { PAGE_METAS } from './page-metas';
 
 export interface RouteMilestone {
     title: string;
@@ -17,48 +18,48 @@ export interface RouteMilestone {
 
 export const ROUTE_MILESTONES: RouteMilestone[] = [
     {
-        title: '마을 포트폴리오',
-        path: '/',
+        title: PAGE_METAS.home.title,
+        path: PAGE_METAS.home.path,
         page: <HomePage />,
     },
     {
-        title: '마을 패브릭',
-        path: '/fabric',
+        title: PAGE_METAS.fabric.title,
+        path: PAGE_METAS.fabric.path,
         page: <FabricPage />,
     },
     {
-        title: '장난감 발명가 홍길동',
-        path: '/resume',
+        title: PAGE_METAS.resume.title,
+        path: PAGE_METAS.resume.path,
         page: <ResumePage />,
     },
     {
-        title: '마을',
-        path: '/art',
+        title: PAGE_METAS.art.title,
+        path: PAGE_METAS.art.path,
         page: <ArtPage />,
     },
     {
-        title: '마을 작품 구경하기',
-        path: '/mall',
+        title: PAGE_METAS.mall.title,
+        path: PAGE_METAS.mall.path,
         page: <MallPage />,
     },
     {
-        title: '마을 작품 등록하기',
-        path: '/writer',
+        title: PAGE_METAS.writer.title,
+        path: PAGE_METAS.writer.path,
         page: <WriterPage />,
     },
     {
-        title: 'draw.io 표를 MySQL 쿼리로',
-        path: '/query',
+        title: PAGE_METAS.query.title,
+        path: PAGE_METAS.query.path,
         page: <QueryPage />,
     },
     {
-        title: 'GIF와 이미지 변환',
-        path: '/giffy',
+        title: PAGE_METAS.giffy.title,
+        path: PAGE_METAS.giffy.path,
         page: <GiffyPage />,
     },
     {
-        title: '조선 클로드 오피스',
-        path: '/office',
+        title: PAGE_METAS.office.title,
+        path: PAGE_METAS.office.path,
         page: <OfficePage />,
     },
 ];

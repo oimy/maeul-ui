@@ -5,10 +5,11 @@ import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import svgr from 'vite-plugin-svgr';
 import containerClasses from './scripts/container-classes.plugin.ts';
+import searchPages from './scripts/search-pages.plugin.ts';
 import slowVideo from './scripts/slow-video.plugin.ts';
 
 export default defineConfig({
-    plugins: [react(), svgr(), containerClasses(), tailwindcss(), basicSsl(), slowVideo()],
+    plugins: [react(), svgr(), containerClasses(), tailwindcss(), basicSsl(), slowVideo(), searchPages()],
     server: {
         host: '0.0.0.0',
         port: 3422,
