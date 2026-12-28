@@ -2,7 +2,7 @@ import { lg, md } from '@css/container';
 import clsx from 'clsx';
 import OilPaintBackground from './oil-paint-background';
 import SamplePanelPartial from './sample-panel.partial';
-import { GAME_PIXEL_SAMPLES, HOMEPAGE_FIRST_SAMPLES, HOMEPAGE_GROW_SAMPLES } from './samples';
+import { GAME_PIXEL_SAMPLES, HOMEPAGE_FIRST_SAMPLES, HOMEPAGE_GROW_SAMPLES, TOOL_SAMPLES } from './samples';
 
 export default function HomePage() {
     return (
@@ -41,6 +41,14 @@ export default function HomePage() {
                         '휴리스틱 기법을 바탕으로 하루하루 달라지는 상호작용과 스토리라인이 강점입니다.',
                     ]}
                     samples={GAME_PIXEL_SAMPLES}
+                />
+                <SamplePanelPartial
+                    title="도구 키우기"
+                    subtitles={[
+                        '필요한 기능을 웹에서 바로 쓰는 도구로 만들 수 있습니다.',
+                        '파일을 서버로 보내지 않고 브라우저 안에서 처리합니다.',
+                    ]}
+                    samples={TOOL_SAMPLES}
                 />
             </div>
         </div>
