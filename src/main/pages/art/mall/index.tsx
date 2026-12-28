@@ -125,6 +125,7 @@ export default function MallPage() {
                     aria-hidden="true"
                 />
             </AnimatePresence>
+            <h1 className="sr-only">마을 작품 구경하기</h1>
             <MallHeader cartCount={cartCount} onOpenCart={openCart}>
                 <WallToolbar
                     conditions={conditions}

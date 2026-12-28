@@ -1,6 +1,8 @@
 import artPreviewImage from '@assets/previews/art.jpg';
 import fabricPreviewImage from '@assets/previews/fabric.jpg';
+import giffyPreviewImage from '@assets/previews/giffy.jpg';
 import joseonOfficePreviewImage from '@assets/previews/joseon-office.jpg';
+import queryPreviewImage from '@assets/previews/query.jpg';
 import resumePreviewImage from '@assets/previews/resume.jpg';
 import { Sample } from './sample-card.component';
 
@@ -42,5 +44,24 @@ export const GAME_PIXEL_SAMPLES: Sample[] = [
         description: '동물이 되어 한옥에서 일하는 클로드들을 만나고 말을 거는 게임입니다.',
         previewImage: joseonOfficePreviewImage,
         panelClassName: 'bg-linear-to-br from-[#fbeccb] to-[#dfe3c4]',
+    },
+];
+
+export const TOOL_SAMPLES: Sample[] = [
+    {
+        path: '/giffy',
+        name: 'GIF와 이미지 변환',
+        category: '변환 도구',
+        description: '동영상에서 원하는 구간을 골라 GIF로 만들고, 이미지 형식도 바꾸는 도구입니다.',
+        previewImage: giffyPreviewImage,
+        panelClassName: 'bg-linear-to-br from-[#dff0f5] to-[#d9dcf5]',
+    },
+    {
+        path: '/query',
+        name: 'draw.io 표를 MySQL 쿼리로',
+        category: '개발 도구',
+        description: 'draw.io에서 그린 표를 붙여 넣으면 테이블을 만드는 쿼리로 바꿔 주는 도구입니다.',
+        previewImage: queryPreviewImage,
+        panelClassName: 'bg-linear-to-br from-[#ffecd6] to-[#cfe6f3]',
     },
 ];

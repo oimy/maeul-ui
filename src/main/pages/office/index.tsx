@@ -22,6 +22,10 @@ export default function OfficePage() {
                 className="w-full h-full px-5 flex flex-col items-center justify-center gap-6 text-center text-[#f3ead6] bg-[#0d0f18]"
                 role="alert"
             >
+                <h1 className="text-3xl font-bold leading-snug break-keep">조선 클로드 오피스</h1>
+                <p className="text-lg leading-relaxed break-keep">
+                    동물이 되어 한옥에서 일하는 클로드들을 만나고 말을 거는 픽셀 아트 게임입니다.
+                </p>
                 <p className="text-lg leading-relaxed break-keep">
                     이 브라우저에서는 게임을 그릴 수 없습니다. <br />
                     브라우저를 업데이트하거나 다른 브라우저로 열어 주세요.
