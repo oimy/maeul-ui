@@ -4,6 +4,7 @@ import WriterPage from '@pages/art/writer';
 import FabricPage from '@pages/fabric';
 import GiffyPage from '@pages/giffy';
 import HomePage from '@pages/home';
+import WarehousePage from '@pages/logistics/warehouse';
 import OfficePage from '@pages/office';
 import QueryPage from '@pages/query';
 import ResumePage from '@pages/resume';
@@ -61,5 +62,10 @@ export const ROUTE_MILESTONES: RouteMilestone[] = [
         title: PAGE_METAS.office.title,
         path: PAGE_METAS.office.path,
         page: <OfficePage />,
+    },
+    {
+        title: PAGE_METAS.warehouse.title,
+        path: PAGE_METAS.warehouse.path,
+        page: <WarehousePage />,
     },
 ];
