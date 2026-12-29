@@ -1,0 +1,763 @@
+{
+  "version": 1,
+  "size": {
+    "width": 2400,
+    "depth": 1800,
+    "height": 800
+  },
+  "forkliftKind": "reach",
+  "doors": [
+    {
+      "id": 1,
+      "kind": "forklift",
+      "wall": "south",
+      "offset": 1020
+    },
+    {
+      "id": 2,
+      "kind": "picker",
+      "wall": "south",
+      "offset": 300
+    }
+  ],
+  "obstacles": [
+    {
+      "id": 1,
+      "x": 2000,
+      "z": 1250,
+      "width": 60,
+      "depth": 60,
+      "height": 800
+    }
+  ],
+  "racks": [
+    {
+      "id": 1,
+      "x": 420,
+      "z": 0,
+      "facing": "south",
+      "palletCount": 3,
+      "levelCount": 3,
+      "pallets": [
+        {
+          "productName": "생수 2L 6입",
+          "unitWeight": 12.3,
+          "maxQuantity": 60,
+          "quantity": 60,
+          "colorIndex": 0,
+          "id": 1,
+          "level": 0,
+          "slot": 0
+        },
+        {
+          "productName": "라면 40입",
+          "unitWeight": 5.2,
+          "maxQuantity": 48,
+          "quantity": 48,
+          "colorIndex": 1,
+          "id": 2,
+          "level": 0,
+          "slot": 1
+        },
+        {
+          "productName": "생수 2L 6입",
+          "unitWeight": 12.3,
+          "maxQuantity": 60,
+          "quantity": 60,
+          "colorIndex": 0,
+          "id": 3,
+          "level": 1,
+          "slot": 0
+        },
+        {
+          "productName": "라면 40입",
+          "unitWeight": 5.2,
+          "maxQuantity": 48,
+          "quantity": 48,
+          "colorIndex": 1,
+          "id": 4,
+          "level": 1,
+          "slot": 1
+        },
+        {
+          "productName": "화장지 30롤",
+          "unitWeight": 4.5,
+          "maxQuantity": 24,
+          "quantity": 24,
+          "colorIndex": 2,
+          "id": 5,
+          "level": 2,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "x": 810,
+      "z": 0,
+      "facing": "south",
+      "palletCount": 3,
+      "levelCount": 3,
+      "pallets": [
+        {
+          "productName": "화장지 30롤",
+          "unitWeight": 4.5,
+          "maxQuantity": 24,
+          "quantity": 24,
+          "colorIndex": 2,
+          "id": 6,
+          "level": 0,
+          "slot": 0
+        },
+        {
+          "productName": "세탁세제 3L 4입",
+          "unitWeight": 13,
+          "maxQuantity": 45,
+          "quantity": 45,
+          "colorIndex": 3,
+          "id": 7,
+          "level": 0,
+          "slot": 2
+        },
+        {
+          "productName": "화장지 30롤",
+          "unitWeight": 4.5,
+          "maxQuantity": 24,
+          "quantity": 24,
+          "colorIndex": 2,
+          "id": 8,
+          "level": 1,
+          "slot": 0
+        },
+        {
+          "productName": "세탁세제 3L 4입",
+          "unitWeight": 13,
+          "maxQuantity": 45,
+          "quantity": 45,
+          "colorIndex": 3,
+          "id": 9,
+          "level": 1,
+          "slot": 2
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "x": 1200,
+      "z": 0,
+      "facing": "south",
+      "palletCount": 3,
+      "levelCount": 3,
+      "pallets": [
+        {
+          "productName": "쌀 10kg",
+          "unitWeight": 10,
+          "maxQuantity": 80,
+          "quantity": 80,
+          "colorIndex": 0,
+          "id": 10,
+          "level": 0,
+          "slot": 1
+        },
+        {
+          "productName": "쌀 10kg",
+          "unitWeight": 10,
+          "maxQuantity": 80,
+          "quantity": 80,
+          "colorIndex": 0,
+          "id": 11,
+          "level": 1,
+          "slot": 0
+        },
+        {
+          "productName": "생수 2L 6입",
+          "unitWeight": 12.3,
+          "maxQuantity": 60,
+          "quantity": 60,
+          "colorIndex": 0,
+          "id": 12,
+          "level": 1,
+          "slot": 1
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "x": 1590,
+      "z": 0,
+      "facing": "south",
+      "palletCount": 3,
+      "levelCount": 3,
+      "pallets": [
+        {
+          "productName": "커피믹스 8갑",
+          "unitWeight": 6.4,
+          "maxQuantity": 64,
+          "quantity": 64,
+          "colorIndex": 1,
+          "id": 13,
+          "level": 1,
+          "slot": 0
+        },
+        {
+          "productName": "라면 40입",
+          "unitWeight": 5.2,
+          "maxQuantity": 48,
+          "quantity": 48,
+          "colorIndex": 1,
+          "id": 14,
+          "level": 1,
+          "slot": 2
+        },
+        {
+          "productName": "세탁세제 3L 4입",
+          "unitWeight": 13,
+          "maxQuantity": 45,
+          "quantity": 45,
+          "colorIndex": 3,
+          "id": 15,
+          "level": 2,
+          "slot": 1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "x": 420,
+      "z": 740,
+      "facing": "south",
+      "palletCount": 3,
+      "levelCount": 3,
+      "pallets": [
+        {
+          "productName": "생수 2L 6입",
+          "unitWeight": 12.3,
+          "maxQuantity": 60,
+          "quantity": 60,
+          "colorIndex": 0,
+          "id": 16,
+          "level": 0,
+          "slot": 0
+        },
+        {
+          "productName": "쌀 10kg",
+          "unitWeight": 10,
+          "maxQuantity": 80,
+          "quantity": 80,
+          "colorIndex": 0,
+          "id": 17,
+          "level": 1,
+          "slot": 1
+        },
+        {
+          "productName": "화장지 30롤",
+          "unitWeight": 4.5,
+          "maxQuantity": 24,
+          "quantity": 24,
+          "colorIndex": 2,
+          "id": 18,
+          "level": 1,
+          "slot": 2
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "x": 810,
+      "z": 740,
+      "facing": "south",
+      "palletCount": 3,
+      "levelCount": 3,
+      "pallets": [
+        {
+          "productName": "라면 40입",
+          "unitWeight": 5.2,
+          "maxQuantity": 48,
+          "quantity": 48,
+          "colorIndex": 1,
+          "id": 19,
+          "level": 0,
+          "slot": 1
+        },
+        {
+          "productName": "라면 40입",
+          "unitWeight": 5.2,
+          "maxQuantity": 48,
+          "quantity": 48,
+          "colorIndex": 1,
+          "id": 20,
+          "level": 1,
+          "slot": 1
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "x": 1200,
+      "z": 740,
+      "facing": "south",
+      "palletCount": 3,
+      "levelCount": 3,
+      "pallets": [
+        {
+          "productName": "세탁세제 3L 4입",
+          "unitWeight": 13,
+          "maxQuantity": 45,
+          "quantity": 45,
+          "colorIndex": 3,
+          "id": 21,
+          "level": 0,
+          "slot": 0
+        },
+        {
+          "productName": "세탁세제 3L 4입",
+          "unitWeight": 13,
+          "maxQuantity": 45,
+          "quantity": 45,
+          "colorIndex": 3,
+          "id": 22,
+          "level": 1,
+          "slot": 0
+        },
+        {
+          "productName": "생수 2L 6입",
+          "unitWeight": 12.3,
+          "maxQuantity": 60,
+          "quantity": 60,
+          "colorIndex": 0,
+          "id": 23,
+          "level": 2,
+          "slot": 2
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "x": 1590,
+      "z": 740,
+      "facing": "south",
+      "palletCount": 3,
+      "levelCount": 3,
+      "pallets": [
+        {
+          "productName": "커피믹스 8갑",
+          "unitWeight": 6.4,
+          "maxQuantity": 64,
+          "quantity": 64,
+          "colorIndex": 1,
+          "id": 24,
+          "level": 1,
+          "slot": 1
+        },
+        {
+          "productName": "쌀 10kg",
+          "unitWeight": 10,
+          "maxQuantity": 80,
+          "quantity": 80,
+          "colorIndex": 0,
+          "id": 25,
+          "level": 1,
+          "slot": 2
+        }
+      ]
+    }
+  ],
+  "carriedPallet": null,
+  "pickerCount": 3,
+  "pickerTasks": [
+    {
+      "id": 1,
+      "startMinute": 485,
+      "pickerId": 1,
+      "productName": "생수 2L 6입",
+      "quantity": 6
+    },
+    {
+      "id": 2,
+      "startMinute": 497,
+      "pickerId": 2,
+      "productName": "라면 40입",
+      "quantity": 8
+    },
+    {
+      "id": 3,
+      "startMinute": 509,
+      "pickerId": 3,
+      "productName": "화장지 30롤",
+      "quantity": 4
+    },
+    {
+      "id": 4,
+      "startMinute": 527,
+      "pickerId": 1,
+      "productName": "커피믹스 8갑",
+      "quantity": 8
+    },
+    {
+      "id": 5,
+      "startMinute": 539,
+      "pickerId": 2,
+      "productName": "세탁세제 3L 4입",
+      "quantity": 5
+    },
+    {
+      "id": 6,
+      "startMinute": 551,
+      "pickerId": 3,
+      "productName": "쌀 10kg",
+      "quantity": 10
+    },
+    {
+      "id": 7,
+      "startMinute": 569,
+      "pickerId": 1,
+      "productName": "화장지 30롤",
+      "quantity": 5
+    },
+    {
+      "id": 8,
+      "startMinute": 581,
+      "pickerId": 2,
+      "productName": "쌀 10kg",
+      "quantity": 7
+    },
+    {
+      "id": 9,
+      "startMinute": 593,
+      "pickerId": 3,
+      "productName": "생수 2L 6입",
+      "quantity": 6
+    },
+    {
+      "id": 10,
+      "startMinute": 611,
+      "pickerId": 1,
+      "productName": "쌀 10kg",
+      "quantity": 9
+    },
+    {
+      "id": 11,
+      "startMinute": 623,
+      "pickerId": 2,
+      "productName": "커피믹스 8갑",
+      "quantity": 6
+    },
+    {
+      "id": 12,
+      "startMinute": 635,
+      "pickerId": 3,
+      "productName": "라면 40입",
+      "quantity": 7
+    },
+    {
+      "id": 13,
+      "startMinute": 653,
+      "pickerId": 1,
+      "productName": "라면 40입",
+      "quantity": 7
+    },
+    {
+      "id": 14,
+      "startMinute": 665,
+      "pickerId": 2,
+      "productName": "생수 2L 6입",
+      "quantity": 9
+    },
+    {
+      "id": 15,
+      "startMinute": 677,
+      "pickerId": 3,
+      "productName": "세탁세제 3L 4입",
+      "quantity": 5
+    },
+    {
+      "id": 16,
+      "startMinute": 695,
+      "pickerId": 1,
+      "productName": "세탁세제 3L 4입",
+      "quantity": 4
+    },
+    {
+      "id": 17,
+      "startMinute": 707,
+      "pickerId": 2,
+      "productName": "화장지 30롤",
+      "quantity": 6
+    },
+    {
+      "id": 18,
+      "startMinute": 719,
+      "pickerId": 3,
+      "productName": "커피믹스 8갑",
+      "quantity": 8
+    },
+    {
+      "id": 19,
+      "startMinute": 737,
+      "pickerId": 1,
+      "productName": "커피믹스 8갑",
+      "quantity": 6
+    },
+    {
+      "id": 20,
+      "startMinute": 749,
+      "pickerId": 2,
+      "productName": "라면 40입",
+      "quantity": 12
+    },
+    {
+      "id": 21,
+      "startMinute": 761,
+      "pickerId": 3,
+      "productName": "화장지 30롤",
+      "quantity": 5
+    },
+    {
+      "id": 22,
+      "startMinute": 779,
+      "pickerId": 1,
+      "productName": "생수 2L 6입",
+      "quantity": 10
+    },
+    {
+      "id": 23,
+      "startMinute": 791,
+      "pickerId": 2,
+      "productName": "쌀 10kg",
+      "quantity": 4
+    },
+    {
+      "id": 24,
+      "startMinute": 803,
+      "pickerId": 3,
+      "productName": "세탁세제 3L 4입",
+      "quantity": 9
+    }
+  ],
+  "forkliftTasks": [
+    {
+      "id": 1,
+      "startMinute": 480,
+      "source": {
+        "kind": "stored",
+        "palletId": 13
+      },
+      "destination": {
+        "rackId": 4,
+        "level": 0,
+        "slot": 0
+      }
+    },
+    {
+      "id": 2,
+      "startMinute": 506,
+      "source": {
+        "kind": "inbound",
+        "cargo": {
+          "productName": "쌀 10kg",
+          "unitWeight": 10,
+          "maxQuantity": 80,
+          "quantity": 80,
+          "colorIndex": 0
+        }
+      },
+      "destination": {
+        "rackId": 8,
+        "level": 0,
+        "slot": 0
+      }
+    },
+    {
+      "id": 3,
+      "startMinute": 532,
+      "source": {
+        "kind": "stored",
+        "palletId": 3
+      },
+      "destination": {
+        "rackId": 1,
+        "level": 0,
+        "slot": 2
+      }
+    },
+    {
+      "id": 4,
+      "startMinute": 558,
+      "source": {
+        "kind": "inbound",
+        "cargo": {
+          "productName": "화장지 30롤",
+          "unitWeight": 4.5,
+          "maxQuantity": 24,
+          "quantity": 24,
+          "colorIndex": 2
+        }
+      },
+      "destination": {
+        "rackId": 6,
+        "level": 0,
+        "slot": 2
+      }
+    },
+    {
+      "id": 5,
+      "startMinute": 584,
+      "source": {
+        "kind": "stored",
+        "palletId": 24
+      },
+      "destination": {
+        "rackId": 8,
+        "level": 0,
+        "slot": 1
+      }
+    },
+    {
+      "id": 6,
+      "startMinute": 610,
+      "source": {
+        "kind": "inbound",
+        "cargo": {
+          "productName": "생수 2L 6입",
+          "unitWeight": 12.3,
+          "maxQuantity": 60,
+          "quantity": 60,
+          "colorIndex": 0
+        }
+      },
+      "destination": {
+        "rackId": 7,
+        "level": 1,
+        "slot": 1
+      }
+    },
+    {
+      "id": 7,
+      "startMinute": 636,
+      "source": {
+        "kind": "stored",
+        "palletId": 18
+      },
+      "destination": {
+        "rackId": 5,
+        "level": 0,
+        "slot": 2
+      }
+    },
+    {
+      "id": 8,
+      "startMinute": 662,
+      "source": {
+        "kind": "inbound",
+        "cargo": {
+          "productName": "커피믹스 8갑",
+          "unitWeight": 6.4,
+          "maxQuantity": 64,
+          "quantity": 64,
+          "colorIndex": 1
+        }
+      },
+      "destination": {
+        "rackId": 4,
+        "level": 1,
+        "slot": 0
+      }
+    },
+    {
+      "id": 9,
+      "startMinute": 688,
+      "source": {
+        "kind": "stored",
+        "palletId": 22
+      },
+      "destination": {
+        "rackId": 7,
+        "level": 0,
+        "slot": 2
+      }
+    },
+    {
+      "id": 10,
+      "startMinute": 714,
+      "source": {
+        "kind": "inbound",
+        "cargo": {
+          "productName": "라면 40입",
+          "unitWeight": 5.2,
+          "maxQuantity": 48,
+          "quantity": 48,
+          "colorIndex": 1
+        }
+      },
+      "destination": {
+        "rackId": 1,
+        "level": 1,
+        "slot": 0
+      }
+    },
+    {
+      "id": 11,
+      "startMinute": 740,
+      "source": {
+        "kind": "stored",
+        "palletId": 20
+      },
+      "destination": {
+        "rackId": 6,
+        "level": 0,
+        "slot": 0
+      }
+    },
+    {
+      "id": 12,
+      "startMinute": 766,
+      "source": {
+        "kind": "inbound",
+        "cargo": {
+          "productName": "세탁세제 3L 4입",
+          "unitWeight": 13,
+          "maxQuantity": 45,
+          "quantity": 45,
+          "colorIndex": 3
+        }
+      },
+      "destination": {
+        "rackId": 7,
+        "level": 1,
+        "slot": 0
+      }
+    },
+    {
+      "id": 13,
+      "startMinute": 792,
+      "source": {
+        "kind": "stored",
+        "palletId": 11
+      },
+      "destination": {
+        "rackId": 3,
+        "level": 0,
+        "slot": 2
+      }
+    },
+    {
+      "id": 14,
+      "startMinute": 818,
+      "source": {
+        "kind": "inbound",
+        "cargo": {
+          "productName": "쌀 10kg",
+          "unitWeight": 10,
+          "maxQuantity": 80,
+          "quantity": 80,
+          "colorIndex": 0
+        }
+      },
+      "destination": {
+        "rackId": 3,
+        "level": 1,
+        "slot": 0
+      }
+    }
+  ]
+}

@@ -74,4 +74,11 @@ export const PAGE_METAS = {
             '동물이 되어 한옥에서 일하는 클로드들을 만나고 말을 거는 픽셀 아트 게임입니다. 설치 없이 브라우저에서 바로 즐기세요.',
         previewFileName: 'joseon-office.jpg',
     },
+    warehouse: {
+        path: '/warehouse',
+        title: '물류 창고 설계 | 3D 랙 배치 도구',
+        description:
+            '창고 크기를 입력해 3D 공간을 만들고 랙을 배치해 보세요. 지게차 통로와 적재 공간이 부족한 자리는 바로 알려 드립니다.',
+        previewFileName: 'warehouse.jpg',
+    },
 } satisfies Record<string, PageMeta>;
