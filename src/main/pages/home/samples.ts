@@ -4,6 +4,7 @@ import giffyPreviewImage from '@assets/previews/giffy.jpg';
 import joseonOfficePreviewImage from '@assets/previews/joseon-office.jpg';
 import queryPreviewImage from '@assets/previews/query.jpg';
 import resumePreviewImage from '@assets/previews/resume.jpg';
+import warehousePreviewImage from '@assets/previews/warehouse.jpg';
 import { Sample } from './sample-card.component';
 
 export const HOMEPAGE_FIRST_SAMPLES: Sample[] = [
@@ -33,6 +34,15 @@ export const HOMEPAGE_GROW_SAMPLES: Sample[] = [
         description: '아마추어 작가의 그림을 붓질 한 줄을 따라 감상하고 살 수 있는 홈페이지입니다.',
         previewImage: artPreviewImage,
         panelClassName: 'bg-linear-to-br from-[#e6e3fa] to-[#c9e4f2]',
+    },
+    {
+        path: '/warehouse',
+        name: '마을 물류 창고',
+        category: '물류 관리 서비스',
+        description:
+            '물류 창고에 랙을 배치하고, 지게차와 피커가 시간대별로 일하는 시뮬레이션을 통해 생산성을 검증합니다.',
+        previewImage: warehousePreviewImage,
+        panelClassName: 'bg-linear-to-br from-[#dcebfa] to-[#fbe3c6]',
     },
 ];
 
