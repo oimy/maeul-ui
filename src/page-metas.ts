@@ -64,7 +64,7 @@ export const PAGE_METAS = {
         path: '/giffy',
         title: '동영상 GIF 변환·이미지 형식 변환 | 업로드 없는 온라인 도구',
         description:
-            '동영상에서 원하는 구간을 골라 GIF로 만들고, 이미지를 WebP, JPG, PNG로 바꾸세요. 파일을 서버로 보내지 않고 브라우저 안에서 변환합니다.',
+            '동영상에서 원하는 구간을 골라 GIF로 만들고, 이미지와 SVG를 WebP, JPG, PNG로 바꾸세요. 파일을 서버로 보내지 않고 브라우저 안에서 변환합니다.',
         previewFileName: 'giffy.jpg',
     },
     office: {

@@ -21,6 +21,8 @@ const SCALE_CHOICES = [
     { value: 75, label: '75%' },
     { value: 100, label: '원본' },
 ];
+const VECTOR_LONG_SIDES_PX = [512, 1024, 2048, 4096];
+const DEFAULT_VECTOR_LONG_SIDE_PX = 1024;
 const QUALITY_CHOICES = [
     { value: 60, label: '보통' },
     { value: 80, label: '높음' },
@@ -32,6 +34,17 @@ const FORMAT_DESCRIPTIONS: Record<ImageSettings['format'], string> = {
     png: '화질을 그대로 유지합니다. 사진은 파일이 커질 수 있습니다.',
 };
 const CONVERT_FAILURE = '이미지를 변환하지 못했습니다. 더 작은 크기를 골라 다시 시도해 주세요.';
+
+const getScalePercent = ({ width, height }: SourceImage, longSidePx: number) =>
+    (longSidePx / Math.max(width, height)) * 100;
+
+const getVectorScaleChoices = (sourceImage: SourceImage) => [
+    { value: 100, label: '원본' },
+    ...VECTOR_LONG_SIDES_PX.map((longSidePx) => ({
+        value: getScalePercent(sourceImage, longSidePx),
+        label: `${longSidePx}px`,
+    })).filter(({ value }) => value !== 100),
+];
 
 const describeSize = (convertedImage: ConvertedImage) => {
     if (convertedImage.status === 'converting') return '계산하는 중';
@@ -48,13 +61,14 @@ const compareSize = (convertedSizeBytes: number, originalSizeBytes: number) => {
 export default function ImageEditorPartial({ sourceImage, onReset }: ImageEditorPartialProps) {
     const [settings, setSettings] = useState<ImageSettings>({
         format: sourceImage.savableFormats[0],
-        scalePercent: 100,
+        scalePercent: sourceImage.isVector ? getScalePercent(sourceImage, DEFAULT_VECTOR_LONG_SIDE_PX) : 100,
         qualityPercent: 80,
     });
     const convertedImage = useConvertedImage(sourceImage, settings);
     const { conversion, startConversion, cancelConversion } = useConversion();
     const isConverting = conversion.status === 'converting';
-    const { file, bitmap } = sourceImage;
+    const { file, isVector } = sourceImage;
+    const originalSize = getImageSize(sourceImage, 100);
     const imageSize = getImageSize(sourceImage, settings.scalePercent);
 
     const changeSettings = (changedSettings: Partial<ImageSettings>) =>
@@ -77,7 +91,7 @@ export default function ImageEditorPartial({ sourceImage, onReset }: ImageEditor
                 <p className="min-w-0 text-base leading-relaxed wrap-anywhere">
                     <strong>{file.name}</strong>
                     <span className="ml-3 text-[#5a5069]">
-                        {bitmap.width} × {bitmap.height}, {formatFileSize(file.size)}
+                        {originalSize.width} × {originalSize.height}, {formatFileSize(file.size)}
                     </span>
                 </p>
                 <button
@@ -95,7 +109,7 @@ export default function ImageEditorPartial({ sourceImage, onReset }: ImageEditor
                     {/* 투명한 부분이 드러나도록 격자무늬 위에 보여 줍니다. */}
                     <div
                         className="w-full max-h-[70vh] rounded-3xl overflow-hidden bg-[repeating-conic-gradient(#e9e3f3_0_25%,#ffffff_0_50%)] bg-size-[24px_24px]"
-                        style={{ aspectRatio: `${bitmap.width} / ${bitmap.height}` }}
+                        style={{ aspectRatio: `${originalSize.width} / ${originalSize.height}` }}
                     >
                         {convertedImage.status === 'converted' && (
                             <BlobImage
@@ -122,7 +136,8 @@ export default function ImageEditorPartial({ sourceImage, onReset }: ImageEditor
                         />
                         <ChoiceGroup
                             title="크기"
-                            choices={SCALE_CHOICES}
+                            description={isVector ? '긴 변의 길이입니다. SVG는 크게 바꿔도 선명합니다.' : undefined}
+                            choices={isVector ? getVectorScaleChoices(sourceImage) : SCALE_CHOICES}
                             selectedValue={settings.scalePercent}
                             onSelect={(scalePercent) => changeSettings({ scalePercent })}
                         />
@@ -151,7 +166,9 @@ export default function ImageEditorPartial({ sourceImage, onReset }: ImageEditor
                         </p>
                         <p className="mt-2 text-base leading-relaxed text-[#5a5069] tabular-nums">
                             {imageSize.width} × {imageSize.height}
-                            {convertedImage.status === 'converted' &&
+                            {/* SVG는 도형을 적은 글이라, 픽셀로 바꾼 파일과 크기를 견주는 의미가 없습니다. */}
+                            {!isVector &&
+                                convertedImage.status === 'converted' &&
                                 `, ${compareSize(convertedImage.content.size, file.size)}`}
                         </p>
                     </ConversionPanel>

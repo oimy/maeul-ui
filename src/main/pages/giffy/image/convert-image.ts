@@ -10,7 +10,11 @@ export type ImageFormat = keyof typeof IMAGE_FORMATS;
 
 export interface SourceImage {
     file: File;
-    bitmap: ImageBitmap;
+    picture: ImageBitmap | HTMLImageElement;
+    /** SVG처럼 크게 바꿔도 선명한 이미지인지 나타냅니다. */
+    isVector: boolean;
+    width: number;
+    height: number;
     /** Safari처럼 WebP로 저장하지 못하는 브라우저가 있어, 저장할 수 있는 형식만 담습니다. */
     savableFormats: ImageFormat[];
 }
@@ -30,16 +34,25 @@ const canSaveWebp = async () => {
     return (await canvas.convertToBlob({ type: mimeType })).type === mimeType;
 };
 
-/** 휴대폰 사진의 회전 정보도 반영해 읽습니다. 다 쓴 bitmap은 close로 해제해야 합니다. */
-export const loadSourceImage = async (file: File): Promise<SourceImage> => ({
-    file,
-    bitmap: await createImageBitmap(file),
-    savableFormats: (await canSaveWebp()) ? ['webp', 'jpg', 'png'] : ['jpg', 'png'],
-});
+export const listSavableFormats = async (formats: ImageFormat[]) =>
+    (await canSaveWebp()) ? formats : formats.filter((format) => format !== 'webp');
 
-export const getImageSize = ({ bitmap }: SourceImage, scalePercent: number) => ({
-    width: Math.max(1, Math.round((bitmap.width * scalePercent) / 100)),
-    height: Math.max(1, Math.round((bitmap.height * scalePercent) / 100)),
+/** 휴대폰 사진의 회전 정보도 반영해 읽습니다. 다 쓴 picture는 close로 해제해야 합니다. */
+export const loadBitmap = async (file: File): Promise<SourceImage> => {
+    const picture = await createImageBitmap(file);
+    return {
+        file,
+        picture,
+        isVector: false,
+        width: picture.width,
+        height: picture.height,
+        savableFormats: await listSavableFormats(['webp', 'jpg', 'png']),
+    };
+};
+
+export const getImageSize = ({ width, height }: SourceImage, scalePercent: number) => ({
+    width: Math.max(1, Math.round((width * scalePercent) / 100)),
+    height: Math.max(1, Math.round((height * scalePercent) / 100)),
 });
 
 export const convertImage = async (sourceImage: SourceImage, settings: ImageSettings) => {
@@ -54,7 +67,7 @@ export const convertImage = async (sourceImage: SourceImage, settings: ImageSett
         context.fillRect(0, 0, width, height);
     }
     context.imageSmoothingQuality = 'high';
-    context.drawImage(sourceImage.bitmap, 0, 0, width, height);
+    context.drawImage(sourceImage.picture, 0, 0, width, height);
 
     return context.canvas.convertToBlob({ type: mimeType, quality: settings.qualityPercent / 100 });
 };
