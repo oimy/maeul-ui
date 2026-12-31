@@ -62,7 +62,7 @@ export const TOOL_SAMPLES: Sample[] = [
         path: '/giffy',
         name: 'GIF와 이미지 변환',
         category: '변환 도구',
-        description: '동영상에서 원하는 구간을 골라 GIF로 만들고, 이미지 형식도 바꾸는 도구입니다.',
+        description: '동영상에서 원하는 구간을 골라 GIF로 만들고, 이미지와 SVG 형식도 바꾸는 도구입니다.',
         previewImage: giffyPreviewImage,
         panelClassName: 'bg-linear-to-br from-[#dff0f5] to-[#d9dcf5]',
     },
